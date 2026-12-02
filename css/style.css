@@ -684,10 +684,12 @@ body.has-cursor-view .cursor-dot {
 }
 
 .nav-dropdown-chevron {
-  width: 9px;
+  width: 10px;
   height: 6px;
+  flex-shrink: 0;
+  display: inline-block;
   transition: transform 0.25s var(--ease-out-expo);
-  opacity: 0.75;
+  opacity: 0.85;
 }
 
 .nav-item-dropdown:hover .nav-dropdown-chevron,
