@@ -5361,3 +5361,150 @@ textarea.form-control {
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   28. SECTION: FREE WEB TOOLS & DEVELOPER LAB (#tools)
+   ========================================================================== */
+.section-tools {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-subtle);
+  position: relative;
+}
+
+.tools-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.tool-showcase-card {
+  background: linear-gradient(165deg, rgba(24, 24, 28, 0.94) 0%, rgba(15, 15, 18, 0.98) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--ease-out-expo),
+              border-color 0.3s ease,
+              box-shadow 0.35s var(--ease-out-expo);
+  box-shadow: var(--shadow-md);
+}
+
+.tool-showcase-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-accent);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(229, 195, 120, 0.18);
+}
+
+.tool-mockup-frame {
+  display: block;
+  text-decoration: none;
+  background: #0d0d10;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+  position: relative;
+}
+
+.tool-mockup-viewport {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0b0b0e;
+}
+
+.tool-mockup-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.tool-showcase-card:hover .tool-mockup-viewport img {
+  transform: scale(1.03);
+}
+
+.tool-mockup-frame .mockup-view-pill {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  background: rgba(11, 11, 11, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-light);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: var(--radius-full);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.28s ease, transform 0.28s var(--ease-out-expo);
+}
+
+.tool-showcase-card:hover .tool-mockup-frame .mockup-view-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tool-card-body {
+  padding: clamp(24px, 2.8vw, 34px);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tool-card-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.tool-card-title {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.tool-card-desc {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.tool-spec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tool-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+@media (max-width: 960px) {
+  .tools-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
