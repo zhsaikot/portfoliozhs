@@ -26,6 +26,17 @@
   - Description: Multi-provider AI vision suite for WordPress automating image alt text generation for WCAG accessibility and Google Image SEO. Supports OpenAI (GPT-4o-mini), Google Gemini (1.5 Flash), Anthropic Claude (3.5 Sonnet), Alibaba Qwen (VL Max), and a 100% free offline category engine with non-blocking AJAX batch processing.
   - WordPress.org Plugin: https://wordpress.org/plugins/zhs-ai-alt-text-generator/
 
+## Free Web Tools & Developer Lab
+- SpeedCheck zhs (Details): https://mdziaulhasan.com/speedcheck-zhs-tool
+  - Live App: https://zhsaikot.github.io/web-speedcheck-zhs/
+  - Description: Real-time Google Lighthouse and PageSpeed Insights v5 analyzer with dual mobile and desktop audits, Core Web Vitals telemetry, My Sites history hub, and print-ready reports.
+- PixelShield — Private Media Lab (Details): https://mdziaulhasan.com/pixelshield-tool
+  - Live App: https://zhsaikot.github.io/pixelshield/
+  - Description: 100% client-side, zero-server 9-in-1 media suite featuring 8-pass binary search exact-KB image compression, EXIF metadata stripping, Passport & ID Studio, multi-image PDF export, privacy redaction, and background removal.
+- CalcHub — All-in-One Calculator Hub (Details): https://mdziaulhasan.com/calchub-tool
+  - Live App: https://zhsaikot.github.io/calculator-hub/
+  - Description: Ad-free, 100% private suite of 18 precision online calculators spanning Loan/EMI amortization, Compound Interest, Unit & BMI tools, BD Govt Pay Scale, SSC/HSC GPA, bKash/Nagad MFS charges, Land Measurement, BD Income Tax, Sanchayapatra, and Gold pricing.
+
 ## Dedicated Services
 - WordPress Speed & Core Web Vitals Optimization: https://mdziaulhasan.com/wordpress-speed-optimization
   - Comprehensive performance engineering: asset minification, critical CSS extraction, database query cleanup, WebP media optimization, and CDN/server cache configuration to achieve 95+ mobile PageSpeed and sub-second load times.
