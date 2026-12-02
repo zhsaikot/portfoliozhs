@@ -1641,6 +1641,141 @@
   }
 
   /* ------------------------------------------------------------------------
+     17.6. FREE WEB TOOLS CAROUSEL ENGINE (2-UP DESKTOP / 1-UP MOBILE, 1-ITEM STEP)
+     ------------------------------------------------------------------------ */
+  function initToolsCarousel() {
+    const track = document.getElementById('toolsTrack');
+    const prevBtn = document.getElementById('toolsPrev');
+    const nextBtn = document.getElementById('toolsNext');
+    const pagination = document.getElementById('toolsPagination');
+    const currentEl = document.getElementById('toolsSlideCurrent');
+    const totalEl = document.getElementById('toolsSlideTotal');
+    if (!track) return;
+
+    const slides = Array.from(track.querySelectorAll('.tool-slide'));
+    if (!slides.length) return;
+
+    function getVisibleCount() {
+      return window.innerWidth > 960 ? 2 : 1;
+    }
+
+    function getMaxIndex() {
+      return Math.max(0, slides.length - getVisibleCount());
+    }
+
+    function getStep() {
+      if (slides.length >= 2) {
+        const diff = slides[1].offsetLeft - slides[0].offsetLeft;
+        if (diff > 0) return diff;
+      }
+      return slides[0] ? slides[0].offsetWidth + 28 : track.clientWidth;
+    }
+
+    let lastDotCount = -1;
+
+    function buildPagination() {
+      const totalPositions = getMaxIndex() + 1;
+      if (totalEl) {
+        totalEl.textContent = String(totalPositions).padStart(2, '0');
+      }
+      if (!pagination || totalPositions === lastDotCount) return;
+      lastDotCount = totalPositions;
+      pagination.innerHTML = '';
+
+      for (let idx = 0; idx < totalPositions; idx++) {
+        const dot = document.createElement('button');
+        dot.className = `slider-dot ${idx === 0 ? 'active' : ''}`;
+        dot.setAttribute('type', 'button');
+        dot.setAttribute('role', 'tab');
+        const titleEl = slides[idx] ? slides[idx].querySelector('.tool-card-title') : null;
+        const titleText = titleEl ? titleEl.textContent.trim().replace(/\s+/g, ' ') : `Tool ${idx + 1}`;
+        dot.setAttribute('aria-label', `Slide ${idx + 1}: ${titleText}`);
+        dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+        dot.addEventListener('click', () => goToSlide(idx));
+        pagination.appendChild(dot);
+      }
+    }
+
+    function goToSlide(idx) {
+      const maxIdx = getMaxIndex();
+      const clamped = Math.max(0, Math.min(maxIdx, idx));
+      const target = slides[clamped];
+      if (target) {
+        track.scrollTo({
+          left: target.offsetLeft - track.offsetLeft,
+          behavior: 'smooth'
+        });
+      }
+    }
+
+    function updateActiveUI() {
+      buildPagination();
+      const scrollLeft = track.scrollLeft;
+      const step = getStep();
+      const maxIdx = getMaxIndex();
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+
+      let activeIdx = Math.round(scrollLeft / (step || 1));
+      if (maxScroll > 0 && scrollLeft >= maxScroll - 10) {
+        activeIdx = maxIdx;
+      }
+      activeIdx = Math.max(0, Math.min(maxIdx, activeIdx));
+
+      if (currentEl) {
+        currentEl.textContent = String(activeIdx + 1).padStart(2, '0');
+      }
+
+      if (pagination) {
+        const dots = pagination.querySelectorAll('.slider-dot');
+        dots.forEach((dot, i) => {
+          const isActive = i === activeIdx;
+          dot.classList.toggle('active', isActive);
+          dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+      }
+
+      if (prevBtn) {
+        const atStart = scrollLeft <= 5;
+        prevBtn.disabled = atStart;
+        prevBtn.classList.toggle('is-disabled', atStart);
+      }
+      if (nextBtn) {
+        const atEnd = maxScroll <= 5 || scrollLeft >= maxScroll - 5;
+        nextBtn.disabled = atEnd;
+        nextBtn.classList.toggle('is-disabled', atEnd);
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        const currentIdx = Math.round(track.scrollLeft / (getStep() || 1));
+        goToSlide(Math.max(0, currentIdx - 1));
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const currentIdx = Math.round(track.scrollLeft / (getStep() || 1));
+        goToSlide(Math.min(getMaxIndex(), currentIdx + 1));
+      });
+    }
+
+    let isScrolling = false;
+    track.addEventListener('scroll', () => {
+      if (!isScrolling) {
+        isScrolling = true;
+        requestAnimationFrame(() => {
+          updateActiveUI();
+          isScrolling = false;
+        });
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', updateActiveUI, { passive: true });
+    updateActiveUI();
+  }
+
+  /* ------------------------------------------------------------------------
      16. DYNAMIC "BACK TO TOP" FLOATING BUTTON (50% SCROLL THRESHOLD)
      ------------------------------------------------------------------------ */
   function initBackToTop() {
@@ -1695,6 +1830,7 @@
       initCalendlyLazyLoader();
       initWorkSectionExperience();
       initPluginCarousel();
+      initToolsCarousel();
       initTestimonialsCarousel();
       initBackToTop();
     });
@@ -1702,6 +1838,7 @@
     initCalendlyLazyLoader();
     initWorkSectionExperience();
     initPluginCarousel();
+    initToolsCarousel();
     initTestimonialsCarousel();
     initBackToTop();
   }
