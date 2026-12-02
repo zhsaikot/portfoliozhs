@@ -523,6 +523,7 @@ body.has-cursor-view .cursor-dot {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: clamp(16px, 2vw, 32px);
 }
 
 .brand-link {
@@ -564,12 +565,12 @@ body.has-cursor-view .cursor-dot {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1.4vw, 24px);
+  gap: clamp(8px, 1.15vw, 20px);
   white-space: nowrap;
 }
 
 .nav-link {
-  font-size: 0.9375rem;
+  font-size: clamp(0.84rem, 0.92vw, 0.9375rem);
   font-weight: 500;
   color: var(--text-secondary);
   position: relative;
