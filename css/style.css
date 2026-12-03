@@ -775,6 +775,44 @@ body.has-cursor-view .cursor-dot {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  max-height: calc(100vh - var(--header-height) - 84px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+
+.nav-mega-grid::-webkit-scrollbar {
+  width: 4px;
+}
+.nav-mega-grid::-webkit-scrollbar-thumb {
+  background: rgba(229, 195, 120, 0.3);
+  border-radius: 999px;
+}
+
+/* 2-Column Compact Mega Menu for Services (6 items) & Tools (3 items) */
+@media (min-width: 900px) {
+  #servicesDropdown .nav-mega-menu,
+  #toolsDropdown .nav-mega-menu {
+    width: min(780px, calc(100vw - 32px));
+  }
+
+  #servicesDropdown .nav-mega-grid,
+  #toolsDropdown .nav-mega-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-height: 760px) {
+  .nav-mega-card {
+    padding: 8px 10px;
+    gap: 10px;
+  }
+  .nav-mega-thumb {
+    width: 68px;
+    height: 42px;
+  }
 }
 
 .nav-mega-card {
