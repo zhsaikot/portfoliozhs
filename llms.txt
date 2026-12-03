@@ -38,6 +38,7 @@
   - Description: Ad-free, 100% private suite of 18 precision online calculators spanning Loan/EMI amortization, Compound Interest, Unit & BMI tools, BD Govt Pay Scale, SSC/HSC GPA, bKash/Nagad MFS charges, Land Measurement, BD Income Tax, Sanchayapatra, and Gold pricing.
 
 ## Dedicated Services
+- All Engineering & Design Services Hub: https://mdziaulhasan.com/services
 - WordPress Speed & Core Web Vitals Optimization: https://mdziaulhasan.com/wordpress-speed-optimization
   - Comprehensive performance engineering: asset minification, critical CSS extraction, database query cleanup, WebP media optimization, and CDN/server cache configuration to achieve 95+ mobile PageSpeed and sub-second load times.
 - Proactive WordPress Maintenance & Security Retainers: https://mdziaulhasan.com/wordpress-site-maintenance

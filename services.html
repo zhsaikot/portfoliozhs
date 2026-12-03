@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JJNGFNSKQ3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JJNGFNSKQ3');
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Primary Meta Tags -->
+  <title>WordPress, WooCommerce, Shopify &amp; Speed Services | MD. Ziaul Hasan</title>
+  <meta name="title" content="WordPress, WooCommerce, Shopify &amp; Speed Services | MD. Ziaul Hasan">
+  <meta name="description" content="Explore all 6 specialized web engineering services by MD. Ziaul Hasan: Custom Website Building, WordPress Speed &amp; Core Web Vitals, Proactive Maintenance, Custom Plugins, WooCommerce &amp; Shopify Stores.">
+  <meta name="keywords" content="WordPress Development Services, Elementor Pro Developer, Core Web Vitals Optimization, WordPress Maintenance, Custom Plugin Development, WooCommerce Store Development, Shopify Liquid Developer, MD Ziaul Hasan">
+  <meta name="author" content="MD. Ziaul Hasan">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mdziaulhasan.com/services">
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mdziaulhasan.com/services">
+  <meta property="og:site_name" content="MD. Ziaul Hasan | Portfolio">
+  <meta property="og:title" content="Engineering &amp; Design Services | MD. Ziaul Hasan">
+  <meta property="og:description" content="Custom WordPress builds, 95+ Core Web Vitals optimization, proactive maintenance retainers, custom PHP plugins, WooCommerce &amp; Shopify OS 2.0 storefronts.">
+  <meta property="og:image" content="https://mdziaulhasan.com/images/social-preview.png">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://mdziaulhasan.com/services">
+  <meta property="twitter:title" content="Engineering &amp; Design Services | MD. Ziaul Hasan">
+  <meta property="twitter:description" content="Explore all 6 web engineering services: WordPress, Speed Optimization, Maintenance, Custom Plugins, WooCommerce &amp; Shopify.">
+  <meta property="twitter:image" content="https://mdziaulhasan.com/images/social-preview.png">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="images/ZH.ico">
+  <link rel="apple-touch-icon" href="images/ZH.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+  </noscript>
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=20261203">
+
+  <style>
+    .services-hub-hero {
+      padding-top: calc(var(--header-height) + 48px);
+      padding-bottom: 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .services-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 36px;
+      align-items: center;
+    }
+
+    .service-filter-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-default);
+      color: var(--text-secondary);
+      font-family: var(--font-main);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .service-filter-btn:hover {
+      border-color: var(--border-accent);
+      color: var(--text-primary);
+    }
+
+    .service-filter-btn.is-active {
+      background: rgba(229, 195, 120, 0.14);
+      border-color: var(--accent);
+      color: var(--accent-light);
+      box-shadow: 0 0 18px rgba(229, 195, 120, 0.16);
+    }
+
+    .services-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .service-hub-card {
+      background: linear-gradient(165deg, rgba(24, 24, 28, 0.94) 0%, rgba(14, 14, 17, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease-out-expo),
+                  border-color 0.3s ease,
+                  box-shadow 0.35s var(--ease-out-expo);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-hub-card.is-hidden {
+      display: none;
+    }
+
+    .service-hub-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-accent);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(229, 195, 120, 0.18);
+    }
+
+    .service-hub-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0c0c0f;
+      border-bottom: 1px solid var(--border-subtle);
+      display: block;
+    }
+
+    .service-hub-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.55s var(--ease-out-expo);
+    }
+
+    .service-hub-card:hover .service-hub-media img {
+      transform: scale(1.04);
+    }
+
+    .service-hub-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(11, 11, 11, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+    }
+
+    .service-hub-num {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(11, 11, 11, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .service-hub-body {
+      padding: clamp(24px, 2.8vw, 34px);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .service-hub-title {
+      font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .service-hub-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .service-deliverables {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      margin-bottom: 22px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+    }
+
+    .service-deliverables li {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .service-deliverables li span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .service-hub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .process-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .process-hub-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+    }
+
+    .process-hub-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .process-hub-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .process-hub-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .services-cta-box {
+      background: linear-gradient(160deg, rgba(24, 24, 28, 0.96) 0%, rgba(13, 13, 16, 0.98) 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: clamp(36px, 5vw, 60px);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (max-width: 992px) {
+      .services-hub-grid {
+        grid-template-columns: 1fr;
+      }
+      .process-hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .service-deliverables {
+        grid-template-columns: 1fr;
+      }
+      .process-hub-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <!-- OfferCatalog Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://mdziaulhasan.com/services",
+    "url": "https://mdziaulhasan.com/services",
+    "name": "Engineering & Design Services | MD. Ziaul Hasan",
+    "description": "All 6 specialized web development and optimization services offered by MD. Ziaul Hasan.",
+    "mainEntity": {
+      "@type": "OfferCatalog",
+      "name": "Web Engineering Services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Website Building", "url": "https://mdziaulhasan.com/custom-website-building" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Speed & Core Web Vitals Optimization", "url": "https://mdziaulhasan.com/wordpress-speed-optimization" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Maintenance & Care", "url": "https://mdziaulhasan.com/wordpress-site-maintenance" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Plugin Development", "url": "https://mdziaulhasan.com/custom-plugin-development" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "WooCommerce & E-Commerce Development", "url": "https://mdziaulhasan.com/woocommerce-development" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Shopify Store Create & Maintenance", "url": "https://mdziaulhasan.com/shopify-store-development" } }
+      ]
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Page Transition Veil -->
+  <div class="page-transition-veil"></div>
+
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- GLOBAL:HEADER:START -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand-link" href="/#home" aria-label="MD. Ziaul Hasan — Home">
+        <div class="brand-logo-mark">ZH</div>
+        <div class="brand-text">MD. Ziaul Hasan</div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="/#work" class="nav-link">Work</a>
+        <a href="/#testimonials" class="nav-link">Reviews</a>
+        <div class="nav-item-dropdown" id="pluginsDropdown">
+          <a href="/#plugin" class="nav-link nav-link-dropdown" id="pluginsDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-label="WordPress Plugins Menu">
+            <span>Plugins</span>
+            <svg class="nav-dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <!-- Mega Menu Dropdown -->
+          <div class="nav-mega-menu" role="menu" aria-label="Plugins Submenu">
+            <div class="nav-mega-header">
+              <span class="nav-mega-badge">WordPress.org Official Plugins</span>
+              <a href="/#plugin" class="nav-mega-all-link">Browse Section ↗</a>
+            </div>
+
+            <div class="nav-mega-grid">
+              <!-- Plugin 1: ZHS AI Alt Text Generator -->
+              <a href="/zhs-ai-alt-text-plugin" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/zhs-ai-alt-text-dashboard.webp" alt="ZHS AI Alt Text Generator" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">ZHS AI Alt Text Generator</span>
+                    <span class="nav-mega-tag tag-new">New v1.0.0</span>
+                  </div>
+                  <p class="nav-mega-card-desc">AI-powered image alt text & SEO with OpenAI, Gemini & offline engine.</p>
+                  <span class="nav-mega-card-footer">View Details <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+
+              <!-- Plugin 2: ZHS Site Audit & SEO Diagnostics -->
+              <a href="/zhs-site-audit-plugin" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/zhs-site-audit-dashboard.webp" alt="ZHS Site Audit & SEO Diagnostics" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">ZHS Site Audit & Diagnostics</span>
+                    <span class="nav-mega-tag tag-verified">WP.org Verified</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Comprehensive on-site SEO diagnostics, Core Web Vitals & security auditing.</p>
+                  <span class="nav-mega-card-footer">View Details <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+                <div class="nav-item-dropdown" id="toolsDropdown">
+          <a href="/#tools" class="nav-link nav-link-dropdown" id="toolsDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-label="Free Web Tools Menu">
+            <span>Tools</span>
+            <svg class="nav-dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <!-- Tools Mega Menu Dropdown -->
+          <div class="nav-mega-menu" role="menu" aria-label="Web Tools Submenu">
+            <div class="nav-mega-header">
+              <span class="nav-mega-badge">Free Web Utilities &amp; Lab</span>
+              <a href="/#tools" class="nav-mega-all-link">Browse Section ↗</a>
+            </div>
+
+            <div class="nav-mega-grid">
+              <!-- Tool 1: SpeedCheck zhs -->
+              <a href="/speedcheck-zhs-tool" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/tool-speedcheck-zhs.webp" alt="SpeedCheck zhs" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">SpeedCheck zhs</span>
+                    <span class="nav-mega-tag tag-new">Lighthouse v5</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Real-time Google PageSpeed &amp; Core Web Vitals dual mobile/desktop audits.</p>
+                  <span class="nav-mega-card-footer">View Details <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+
+              <!-- Tool 2: PixelShield -->
+              <a href="/pixelshield-tool" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/tool-pixelshield.webp" alt="PixelShield Private Media Lab" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">PixelShield Media Lab</span>
+                    <span class="nav-mega-tag tag-verified">Zero-Server</span>
+                  </div>
+                  <p class="nav-mega-card-desc">100% client-side 9-in-1 image compressor, EXIF stripper &amp; PDF studio.</p>
+                  <span class="nav-mega-card-footer">View Details <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+              <!-- Tool 3: CalcHub -->
+              <a href="/calchub-tool" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/tool-calchub.webp" alt="CalcHub All-in-One Calculator Hub" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">CalcHub Calculator Hub</span>
+                    <span class="nav-mega-tag tag-new">18 Calculators</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Ad-free global &amp; BD finance, GPA, MFS, loan EMI &amp; unit calculators.</p>
+                  <span class="nav-mega-card-footer">View Details <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item-dropdown" id="servicesDropdown">
+          <a href="/services" class="nav-link nav-link-dropdown" id="servicesDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-label="Core Engineering Services Menu">
+            <span>Services</span>
+            <svg class="nav-dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <!-- Services Mega Menu Dropdown -->
+          <div class="nav-mega-menu" role="menu" aria-label="Services Submenu">
+            <div class="nav-mega-header">
+              <span class="nav-mega-badge">Core Engineering Services</span>
+              <a href="/services" class="nav-mega-all-link">Browse All ↗</a>
+            </div>
+
+            <div class="nav-mega-grid">
+              <!-- Service 1: Custom Website Building -->
+              <a href="/custom-website-building" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/project-growth-gurus.webp" alt="Custom Website Building" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">Custom Website Building</span>
+                    <span class="nav-mega-tag tag-verified">600+ Builds</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Bespoke Elementor Pro, corporate portals &amp; WooCommerce stores.</p>
+                  <span class="nav-mega-card-footer">Explore Service <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+
+              <!-- Service 2: WordPress Speed Optimization -->
+              <a href="/wordpress-speed-optimization" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/zhs-site-audit-dashboard.webp" alt="WordPress Speed Optimization" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">Speed &amp; Core Web Vitals</span>
+                    <span class="nav-mega-tag tag-verified">95+ Speed</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Sub-second load times, critical CSS extraction &amp; zero layout shifts.</p>
+                  <span class="nav-mega-card-footer">Explore Service <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+
+              <!-- Service 3: WordPress Website Maintenance -->
+              <a href="/wordpress-site-maintenance" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/project-ch-safety.webp" alt="WordPress Website Maintenance" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">Website Maintenance &amp; Care</span>
+                    <span class="nav-mega-tag tag-verified">Retainers</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Weekly offsite backups, safe staging updates &amp; 24/7 uptime monitoring.</p>
+                  <span class="nav-mega-card-footer">Explore Service <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+
+              <!-- Service 4: Custom Plugin Development -->
+              <a href="/custom-plugin-development" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/zhs-ai-alt-text-banner.webp" alt="Custom Plugin Development" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">Custom Plugin Development</span>
+                    <span class="nav-mega-tag tag-verified">WP.org Author</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Bespoke PHP plugins, REST API webhooks &amp; custom WP admin tools.</p>
+                  <span class="nav-mega-card-footer">Explore Service <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+              <!-- Service 5: WooCommerce E-Commerce -->
+              <a href="/woocommerce-development" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/project-select-the-best.webp" alt="WooCommerce E-Commerce" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">WooCommerce E-Commerce</span>
+                    <span class="nav-mega-tag tag-verified">E-Commerce</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Custom store architecture, checkout UX &amp; gateways.</p>
+                  <span class="nav-mega-card-footer">Explore Service <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+
+              <!-- Service 6: Shopify Store & Maintenance -->
+              <a href="/shopify-store-development" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/project-magic-gel-usa.webp" alt="Shopify Store &amp; Maintenance" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">Shopify Store &amp; Maintenance</span>
+                    <span class="nav-mega-tag tag-verified">Shopify OS 2.0</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Full store design, custom Liquid theming &amp; retainers.</p>
+                  <span class="nav-mega-card-footer">Explore Service <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="/#process" class="nav-link">Process</a>
+        <a href="/#about" class="nav-link">About</a>
+        <a href="/#experience" class="nav-link">Experience</a>
+        <a href="/#consultation" class="nav-link nav-link-highlight" aria-label="Book a Free 30-Min Strategy Call">
+          <span class="nav-pulse-dot" aria-hidden="true"></span>
+          <span>Book a Call</span>
+          <span class="nav-highlight-badge">Free</span>
+        </a>
+        <a href="/#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Desktop Header CTA -->
+      <div class="header-cta">
+        <a href="/book-consultation" class="btn btn-primary">
+          Start a Project <span class="btn-icon-up" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- Hamburger Button for Mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" id="mobileMenu" aria-hidden="true">
+    <!-- Mobile Menu Top Bar with Brand & Close Button -->
+    <div class="mobile-nav-top">
+      <a class="brand-link" href="/#home" aria-label="MD. Ziaul Hasan — Home">
+        <div class="brand-logo-mark">ZH</div>
+        <div class="brand-text">MD. Ziaul Hasan</div>
+      </a>
+      <button class="mobile-nav-close" id="mobileNavClose" type="button" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-links">
+      <a href="/#home" class="mobile-nav-link">Home <span aria-hidden="true">→</span></a>
+      <a href="/#work" class="mobile-nav-link">Work <span aria-hidden="true">→</span></a>
+      <a href="/#testimonials" class="mobile-nav-link">Reviews <span aria-hidden="true">→</span></a>
+      <div class="mobile-nav-item-dropdown">
+        <div class="mobile-nav-dropdown-trigger">
+          <a href="/#plugin" class="mobile-nav-link">Plugins</a>
+          <button type="button" class="mobile-dropdown-toggle-btn" aria-label="Toggle Plugins Submenu" aria-expanded="false">
+            <svg class="mobile-dropdown-chevron" width="12" height="8" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mobile-nav-sublist">
+          <a href="/zhs-ai-alt-text-plugin" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/zhs-ai-alt-text-dashboard.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">ZHS AI Alt Text Generator</span>
+              <span class="mobile-subitem-tag">New v1.0.0</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+          <a href="/zhs-site-audit-plugin" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/zhs-site-audit-dashboard.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">ZHS Site Audit & Diagnostics</span>
+              <span class="mobile-subitem-tag">WP.org Verified</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+        </div>
+      </div>
+            <div class="mobile-nav-item-dropdown">
+        <div class="mobile-nav-dropdown-trigger">
+          <a href="/#tools" class="mobile-nav-link">Tools</a>
+          <button type="button" class="mobile-dropdown-toggle-btn" aria-label="Toggle Tools Submenu" aria-expanded="false">
+            <svg class="mobile-dropdown-chevron" width="12" height="8" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mobile-nav-sublist">
+          <a href="/speedcheck-zhs-tool" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/tool-speedcheck-zhs.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">SpeedCheck zhs</span>
+              <span class="mobile-subitem-tag">Lighthouse v5</span>
+            </div>
+            <span class="mobile-subitem-arrow">↗</span>
+          </a>
+          <a href="/pixelshield-tool" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/tool-pixelshield.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">PixelShield Media Lab</span>
+              <span class="mobile-subitem-tag">Zero-Server</span>
+            </div>
+            <span class="mobile-subitem-arrow">↗</span>
+          </a>
+          <a href="/calchub-tool" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/tool-calchub.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">CalcHub Calculator Hub</span>
+              <span class="mobile-subitem-tag">18 Calculators</span>
+            </div>
+            <span class="mobile-subitem-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="mobile-nav-item-dropdown">
+        <div class="mobile-nav-dropdown-trigger">
+          <a href="/services" class="mobile-nav-link">Services</a>
+          <button type="button" class="mobile-dropdown-toggle-btn" aria-label="Toggle Services Submenu" aria-expanded="false">
+            <svg class="mobile-dropdown-chevron" width="12" height="8" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mobile-nav-sublist">
+          <a href="/custom-website-building" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/project-growth-gurus.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">Custom Website Building</span>
+              <span class="mobile-subitem-tag">600+ Builds</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+          <a href="/wordpress-speed-optimization" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/zhs-site-audit-dashboard.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">Speed &amp; Core Web Vitals</span>
+              <span class="mobile-subitem-tag">95+ Speed</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+          <a href="/wordpress-site-maintenance" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/project-ch-safety.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">Website Maintenance &amp; Care</span>
+              <span class="mobile-subitem-tag">Retainers</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+          <a href="/custom-plugin-development" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/zhs-ai-alt-text-banner.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">Custom Plugin Development</span>
+              <span class="mobile-subitem-tag">WP.org Author</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+          <a href="/woocommerce-development" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/project-select-the-best.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">WooCommerce E-Commerce</span>
+              <span class="mobile-subitem-tag">E-Commerce</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+          <a href="/shopify-store-development" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/project-magic-gel-usa.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">Shopify Store &amp; Care</span>
+              <span class="mobile-subitem-tag">Shopify OS 2.0</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+        </div>
+      </div>
+      <a href="/#process" class="mobile-nav-link">Process <span aria-hidden="true">→</span></a>
+      <a href="/#about" class="mobile-nav-link">About <span aria-hidden="true">→</span></a>
+      <a href="/#experience" class="mobile-nav-link">Experience <span aria-hidden="true">→</span></a>
+      <a href="/#consultation" class="mobile-nav-link mobile-nav-highlight">
+        <span class="highlight-title">
+          <span class="highlight-pulse" aria-hidden="true"></span>
+          Book a Call
+        </span>
+        <span class="highlight-badge">
+          Free 30-Min <span class="highlight-arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+      <a href="/#contact" class="mobile-nav-link">Contact <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="mobile-nav-footer">
+      <a href="mailto:zhsaikot@gmail.com" class="mobile-contact-pill">zhsaikot@gmail.com</a>
+      <a href="/book-consultation" class="btn btn-primary" style="width: 100%;">
+        Start a Project <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- GLOBAL:HEADER:END -->
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="services-hub-hero">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+      <div class="hero-grid-pattern" aria-hidden="true"></div>
+
+      <div class="container" style="position: relative; z-index: 2;">
+        <a href="/" class="service-back-link" style="display:inline-flex;align-items:center;gap:8px;color:var(--text-secondary);font-size:0.875rem;font-weight:600;margin-bottom:20px;">
+          <span aria-hidden="true">←</span> Back to Home
+        </a>
+
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          6+ YEARS EXPERIENCE • 600+ WEBSITES DELIVERED
+        </div>
+
+        <h1 class="section-title" style="font-size: clamp(2.3rem, 5vw, 4rem); margin-bottom: 18px;">
+          ENGINEERING &amp; <span class="text-accent">DESIGN SERVICES</span>
+        </h1>
+
+        <p class="section-subtitle" style="max-width: 760px; margin-bottom: 28px;">
+          Specialized WordPress, WooCommerce, Shopify, and Core Web Vitals engineering built for businesses that demand speed, conversion authority, and zero-bloat architecture.
+        </p>
+
+        <div class="service-proof-strip" style="margin-bottom: 32px;">
+          <span class="service-proof-pill pill-accent">⭐ 4.7★ Top Rated on Upwork</span>
+          <span class="service-proof-pill">⚡ 95+ Mobile PageSpeed</span>
+          <span class="service-proof-pill">🛡️ WCAG &amp; Technical SEO Ready</span>
+          <span class="service-proof-pill">💼 30-Day Post-Launch Warranty</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="/book-consultation" class="btn btn-primary">
+            Book a Free 30-Min Strategy Call <span class="btn-icon-up" aria-hidden="true">↗</span>
+          </a>
+          <a href="#all-services" class="btn btn-secondary">
+            Browse All 6 Services <span class="btn-icon" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Services Directory Grid -->
+    <section class="section-padding" id="all-services" style="padding-top: 20px; padding-bottom: 80px;">
+      <div class="container">
+        <!-- Category Filter Tabs -->
+        <div class="services-filter-bar" role="tablist" aria-label="Filter services by category">
+          <button type="button" class="service-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All Services (06)</button>
+          <button type="button" class="service-filter-btn" data-filter="wordpress" role="tab" aria-selected="false">WordPress &amp; Elementor</button>
+          <button type="button" class="service-filter-btn" data-filter="ecommerce" role="tab" aria-selected="false">E-Commerce (Woo &amp; Shopify)</button>
+          <button type="button" class="service-filter-btn" data-filter="performance" role="tab" aria-selected="false">Speed &amp; Maintenance</button>
+          <button type="button" class="service-filter-btn" data-filter="plugins" role="tab" aria-selected="false">Custom Plugins &amp; APIs</button>
+        </div>
+
+        <div class="services-hub-grid" id="servicesHubGrid">
+          <!-- 01. Custom Website Building -->
+          <article class="service-hub-card" data-category="wordpress">
+            <a href="/custom-website-building" class="service-hub-media" aria-label="Explore Custom Website Building">
+              <img src="images/project-growth-gurus.webp" alt="Custom WordPress and Elementor Pro Website Showcase" width="1240" height="698" loading="lazy">
+              <span class="service-hub-badge">600+ Builds</span>
+              <span class="service-hub-num">01</span>
+            </a>
+            <div class="service-hub-body">
+              <h2 class="service-hub-title">Custom Website Building</h2>
+              <p class="service-hub-desc">
+                Bespoke WordPress &amp; Elementor Pro website design and development engineered for high conversions, corporate authority, and responsive precision.
+              </p>
+              <ul class="service-deliverables">
+                <li><span>✓</span> Elementor Pro &amp; Custom Themes</li>
+                <li><span>✓</span> Dynamic ACF &amp; JetEngine</li>
+                <li><span>✓</span> Mobile-First CRO Layouts</li>
+                <li><span>✓</span> Clean SEO &amp; Schema Structure</li>
+              </ul>
+              <div class="service-hub-actions">
+                <a href="/custom-website-building" class="btn btn-primary">
+                  Explore Service <span class="btn-icon" aria-hidden="true">→</span>
+                </a>
+                <a href="/book-consultation" class="btn btn-secondary">
+                  Start Build <span class="btn-icon-up" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. Speed & Core Web Vitals -->
+          <article class="service-hub-card" data-category="performance wordpress">
+            <a href="/wordpress-speed-optimization" class="service-hub-media" aria-label="Explore Speed and Core Web Vitals Optimization">
+              <img src="images/zhs-site-audit-dashboard.webp" alt="WordPress Speed and Core Web Vitals Optimization" width="1280" height="698" loading="lazy">
+              <span class="service-hub-badge">95+ PageSpeed</span>
+              <span class="service-hub-num">02</span>
+            </a>
+            <div class="service-hub-body">
+              <h2 class="service-hub-title">Speed &amp; Core Web Vitals</h2>
+              <p class="service-hub-desc">
+                Comprehensive performance engineering to eliminate render-blocking assets, DOM bloat, and layout shifts — achieving 95+ mobile scores and sub-second loads.
+              </p>
+              <ul class="service-deliverables">
+                <li><span>✓</span> LCP, INP &amp; CLS Remediation</li>
+                <li><span>✓</span> Critical CSS &amp; JS Deferral</li>
+                <li><span>✓</span> WebP Media &amp; Edge Caching</li>
+                <li><span>✓</span> Database &amp; TTFB Cleanup</li>
+              </ul>
+              <div class="service-hub-actions">
+                <a href="/wordpress-speed-optimization" class="btn btn-primary">
+                  Explore Service <span class="btn-icon" aria-hidden="true">→</span>
+                </a>
+                <a href="/book-consultation" class="btn btn-secondary">
+                  Speed Audit <span class="btn-icon-up" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. Website Maintenance & Care -->
+          <article class="service-hub-card" data-category="performance wordpress">
+            <a href="/wordpress-site-maintenance" class="service-hub-media" aria-label="Explore Website Maintenance and Care">
+              <img src="images/project-ch-safety.webp" alt="WordPress Website Maintenance and Security Retainers" width="1240" height="698" loading="lazy">
+              <span class="service-hub-badge">Retainers</span>
+              <span class="service-hub-num">03</span>
+            </a>
+            <div class="service-hub-body">
+              <h2 class="service-hub-title">Website Maintenance &amp; Care</h2>
+              <p class="service-hub-desc">
+                Proactive ongoing technical retainers to keep your WordPress or WooCommerce site secure, updated, backed up, and 100% downtime-free.
+              </p>
+              <ul class="service-deliverables">
+                <li><span>✓</span> Staging-Tested Updates</li>
+                <li><span>✓</span> Encrypted Offsite Backups</li>
+                <li><span>✓</span> 24/7 Uptime &amp; Malware Shield</li>
+                <li><span>✓</span> Priority Developer Support</li>
+              </ul>
+              <div class="service-hub-actions">
+                <a href="/wordpress-site-maintenance" class="btn btn-primary">
+                  Explore Service <span class="btn-icon" aria-hidden="true">→</span>
+                </a>
+                <a href="/book-consultation" class="btn btn-secondary">
+                  View Care Plans <span class="btn-icon-up" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04. Custom Plugin Development -->
+          <article class="service-hub-card" data-category="plugins wordpress">
+            <a href="/custom-plugin-development" class="service-hub-media" aria-label="Explore Custom Plugin Development">
+              <img src="images/zhs-ai-alt-text-banner.webp" alt="Custom WordPress Plugin and API Development" width="1240" height="698" loading="lazy">
+              <span class="service-hub-badge">WP.org Author</span>
+              <span class="service-hub-num">04</span>
+            </a>
+            <div class="service-hub-body">
+              <h2 class="service-hub-title">Custom Plugin Development</h2>
+              <p class="service-hub-desc">
+                Bespoke object-oriented PHP plugins, REST API &amp; webhook bridges, AI integrations, and custom admin tools built to official WordPress.org standards.
+              </p>
+              <ul class="service-deliverables">
+                <li><span>✓</span> Clean OOP PHP 8+ Architecture</li>
+                <li><span>✓</span> REST API &amp; CRM Webhooks</li>
+                <li><span>✓</span> OpenAI, Gemini &amp; Claude APIs</li>
+                <li><span>✓</span> Strict Nonces &amp; Security</li>
+              </ul>
+              <div class="service-hub-actions">
+                <a href="/custom-plugin-development" class="btn btn-primary">
+                  Explore Service <span class="btn-icon" aria-hidden="true">→</span>
+                </a>
+                <a href="/book-consultation" class="btn btn-secondary">
+                  Discuss Plugin <span class="btn-icon-up" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05. WooCommerce & E-Commerce -->
+          <article class="service-hub-card" data-category="ecommerce wordpress">
+            <a href="/woocommerce-development" class="service-hub-media" aria-label="Explore WooCommerce and E-Commerce Development">
+              <img src="images/project-select-the-best.webp" alt="WooCommerce Store Engineering Showcase" width="1240" height="698" loading="lazy">
+              <span class="service-hub-badge">E-Commerce</span>
+              <span class="service-hub-num">05</span>
+            </a>
+            <div class="service-hub-body">
+              <h2 class="service-hub-title">WooCommerce &amp; E-Commerce</h2>
+              <p class="service-hub-desc">
+                High-converting WooCommerce stores engineered for fast product discovery, custom pricing/B2B RFQ flows, and frictionless 1-page checkouts.
+              </p>
+              <ul class="service-deliverables">
+                <li><span>✓</span> Custom Product Configurators</li>
+                <li><span>✓</span> 1-Page Checkout &amp; Gateways</li>
+                <li><span>✓</span> B2B Wholesale &amp; Tiered Pricing</li>
+                <li><span>✓</span> ERP, Shipping &amp; CRM Sync</li>
+              </ul>
+              <div class="service-hub-actions">
+                <a href="/woocommerce-development" class="btn btn-primary">
+                  Explore Service <span class="btn-icon" aria-hidden="true">→</span>
+                </a>
+                <a href="/book-consultation" class="btn btn-secondary">
+                  Scale Store <span class="btn-icon-up" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06. Shopify Store Create & Maintenance -->
+          <article class="service-hub-card" data-category="ecommerce">
+            <a href="/shopify-store-development" class="service-hub-media" aria-label="Explore Shopify Store Create and Maintenance">
+              <img src="images/project-magic-gel-usa.webp" alt="Shopify OS 2.0 Store Design and Maintenance" width="1240" height="698" loading="lazy">
+              <span class="service-hub-badge">Shopify OS 2.0</span>
+              <span class="service-hub-num">06</span>
+            </a>
+            <div class="service-hub-body">
+              <h2 class="service-hub-title">Shopify Store Create &amp; Maintenance</h2>
+              <p class="service-hub-desc">
+                Full-cycle Shopify OS 2.0 store creation, custom Liquid theming, WooCommerce-to-Shopify migrations, and ongoing CRO maintenance retainers.
+              </p>
+              <ul class="service-deliverables">
+                <li><span>✓</span> Custom OS 2.0 Liquid Sections</li>
+                <li><span>✓</span> High-Converting PDP &amp; Cart</li>
+                <li><span>✓</span> Platform Migration + 301 SEO</li>
+                <li><span>✓</span> Ongoing CRO &amp; App Care</li>
+              </ul>
+              <div class="service-hub-actions">
+                <a href="/shopify-store-development" class="btn btn-primary">
+                  Explore Service <span class="btn-icon" aria-hidden="true">→</span>
+                </a>
+                <a href="/book-consultation" class="btn btn-secondary">
+                  Launch Shopify <span class="btn-icon-up" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Stage Delivery Process -->
+    <section class="section-padding" style="padding-top: 20px; padding-bottom: 60px; border-top: 1px solid var(--border-subtle);">
+      <div class="container">
+        <header class="section-header text-center">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            HOW WE WORK TOGETHER
+          </div>
+          <h2 class="section-title">PREDICTABLE <span class="text-accent">4-STAGE DELIVERY</span></h2>
+        </header>
+
+        <div class="process-hub-grid">
+          <div class="process-hub-step">
+            <div class="process-hub-num">01 / DISCOVERY</div>
+            <h3 class="process-hub-title">Audit &amp; Architecture</h3>
+            <p class="process-hub-desc">We review your goals, conversion bottlenecks, and technical stack to map a clear scope and timeline.</p>
+          </div>
+          <div class="process-hub-step">
+            <div class="process-hub-num">02 / DESIGN</div>
+            <h3 class="process-hub-title">UX &amp; Visual Precision</h3>
+            <p class="process-hub-desc">High-trust, responsive layouts crafted in a staging environment so you approve every screen before launch.</p>
+          </div>
+          <div class="process-hub-step">
+            <div class="process-hub-num">03 / BUILD</div>
+            <h3 class="process-hub-title">Clean Engineering</h3>
+            <p class="process-hub-desc">Lightweight code, strict security hardening, and Core Web Vitals tuning built for 95+ mobile PageSpeed.</p>
+          </div>
+          <div class="process-hub-step">
+            <div class="process-hub-num">04 / LAUNCH</div>
+            <h3 class="process-hub-title">QA &amp; 30-Day Care</h3>
+            <p class="process-hub-desc">Cross-device QA, SEO redirect checks, smooth deployment, and a 30-day post-launch support warranty.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Conversion CTA -->
+    <section class="section-padding" style="padding-top: 20px; padding-bottom: 90px;">
+      <div class="container">
+        <div class="services-cta-box">
+          <div class="eyebrow" style="justify-content: center;">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            NOT SURE WHICH SERVICE FITS BEST?
+          </div>
+          <h2 class="section-title" style="font-size: clamp(1.75rem, 3.4vw, 2.75rem); margin-bottom: 14px;">
+            LET'S PLAN YOUR <span class="text-accent">NEXT BUILD</span>
+          </h2>
+          <p class="section-subtitle" style="margin: 0 auto 28px; max-width: 620px;">
+            Book a free 30-minute strategy call to discuss your website, speed bottlenecks, or e-commerce roadmap — zero pressure, clear technical advice.
+          </p>
+          <div class="hero-actions" style="justify-content: center;">
+            <a href="/book-consultation" class="btn btn-primary">
+              Book a Free 30-Min Strategy Call <span class="btn-icon-up" aria-hidden="true">↗</span>
+            </a>
+            <a href="/#work" class="btn btn-secondary">
+              View Selected Work <span class="btn-icon" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GLOBAL:FOOTER:START -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <div>© 2026 MD. Ziaul Hasan. All rights reserved.</div>
+        <div style="color: var(--text-muted); font-size: 0.8125rem; margin-top: 2px;">WordPress Developer · Web Designer</div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="/#work" class="footer-link">Work</a>
+        <a href="/#tools" class="footer-link">Tools</a>
+        <a href="/services" class="footer-link">Services</a>
+        <a href="/#about" class="footer-link">About</a>
+        <a href="/#experience" class="footer-link">Experience</a>
+        <a href="/#consultation" class="footer-link">Book a Call</a>
+        <a href="/#contact" class="footer-link">Contact</a>
+        <a href="/privacypolicy" class="footer-link">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+  <!-- GLOBAL:FOOTER:END -->
+
+  <!-- Floating Back to Top Button -->
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top of page" title="Back to top">
+    <svg class="back-to-top-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Core JavaScript Engine -->
+  <script src="js/custom.js?v=20261203" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const btns = document.querySelectorAll('.service-filter-btn');
+      const cards = document.querySelectorAll('.service-hub-card');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          btns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          cards.forEach(card => {
+            const cats = (card.dataset.category || '').split(/\s+/);
+            const show = filter === 'all' || cats.includes(filter);
+            card.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
