@@ -1,0 +1,41 @@
+name: Auto-Sync Global Header & Footer
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'partials/header.html'
+      - 'partials/footer.html'
+      - 'scripts/sync_layout.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Sync global header & footer across all HTML pages
+        run: python scripts/sync_layout.py
+
+      - name: Commit synced HTML pages if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add *.html
+            git commit -m "chore: auto-sync global header & footer partials"
+            git push
+          else
+            echo "All HTML files already in sync."
+          fi

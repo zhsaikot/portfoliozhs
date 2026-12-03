@@ -737,17 +737,20 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Desktop Site Header -->
-  <header class="site-header scrolled" id="siteHeader">
+  <!-- GLOBAL:HEADER:START -->
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a class="brand-link" href="/" aria-label="MD. Ziaul Hasan — Home">
+      <a class="brand-link" href="/#home" aria-label="MD. Ziaul Hasan — Home">
         <div class="brand-logo-mark">ZH</div>
         <div class="brand-text">MD. Ziaul Hasan</div>
       </a>
 
       <!-- Desktop Navigation -->
       <nav class="desktop-nav" aria-label="Primary Navigation">
-                <div class="nav-item-dropdown" id="pluginsDropdown">
-          <a href="/#plugin" class="nav-link nav-link-dropdown active" id="pluginsDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-label="WordPress Plugins Menu">
+        <a href="/#work" class="nav-link">Work</a>
+        <a href="/#testimonials" class="nav-link">Reviews</a>
+        <div class="nav-item-dropdown" id="pluginsDropdown">
+          <a href="/#plugin" class="nav-link nav-link-dropdown" id="pluginsDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-label="WordPress Plugins Menu">
             <span>Plugins</span>
             <svg class="nav-dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
               <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -794,7 +797,6 @@
             </div>
           </div>
         </div>
-        <a href="/#work" class="nav-link">Work</a>
                 <div class="nav-item-dropdown" id="toolsDropdown">
           <a href="/#tools" class="nav-link nav-link-dropdown" id="toolsDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-label="Free Web Tools Menu">
             <span>Tools</span>
@@ -967,7 +969,7 @@
         <a href="/#process" class="nav-link">Process</a>
         <a href="/#about" class="nav-link">About</a>
         <a href="/#experience" class="nav-link">Experience</a>
-        <a href="/book-consultation" class="nav-link nav-link-highlight">
+        <a href="/#consultation" class="nav-link nav-link-highlight" aria-label="Book a Free 30-Min Strategy Call">
           <span class="nav-pulse-dot" aria-hidden="true"></span>
           <span>Book a Call</span>
           <span class="nav-highlight-badge">Free</span>
@@ -991,8 +993,9 @@
 
   <!-- Full-Screen Mobile Navigation Overlay -->
   <div class="mobile-nav-overlay" id="mobileMenu" aria-hidden="true">
+    <!-- Mobile Menu Top Bar with Brand & Close Button -->
     <div class="mobile-nav-top">
-      <a class="brand-link" href="/" aria-label="MD. Ziaul Hasan — Home">
+      <a class="brand-link" href="/#home" aria-label="MD. Ziaul Hasan — Home">
         <div class="brand-logo-mark">ZH</div>
         <div class="brand-text">MD. Ziaul Hasan</div>
       </a>
@@ -1006,7 +1009,9 @@
 
     <div class="mobile-nav-links">
       <a href="/#home" class="mobile-nav-link">Home <span aria-hidden="true">→</span></a>
-            <div class="mobile-nav-item-dropdown">
+      <a href="/#work" class="mobile-nav-link">Work <span aria-hidden="true">→</span></a>
+      <a href="/#testimonials" class="mobile-nav-link">Reviews <span aria-hidden="true">→</span></a>
+      <div class="mobile-nav-item-dropdown">
         <div class="mobile-nav-dropdown-trigger">
           <a href="/#plugin" class="mobile-nav-link">Plugins</a>
           <button type="button" class="mobile-dropdown-toggle-btn" aria-label="Toggle Plugins Submenu" aria-expanded="false">
@@ -1038,7 +1043,6 @@
           </a>
         </div>
       </div>
-      <a href="/#work" class="mobile-nav-link">Work <span aria-hidden="true">→</span></a>
             <div class="mobile-nav-item-dropdown">
         <div class="mobile-nav-dropdown-trigger">
           <a href="/#tools" class="mobile-nav-link">Tools</a>
@@ -1156,7 +1160,7 @@
       <a href="/#process" class="mobile-nav-link">Process <span aria-hidden="true">→</span></a>
       <a href="/#about" class="mobile-nav-link">About <span aria-hidden="true">→</span></a>
       <a href="/#experience" class="mobile-nav-link">Experience <span aria-hidden="true">→</span></a>
-      <a href="/book-consultation" class="mobile-nav-link mobile-nav-highlight">
+      <a href="/#consultation" class="mobile-nav-link mobile-nav-highlight">
         <span class="highlight-title">
           <span class="highlight-pulse" aria-hidden="true"></span>
           Book a Call
@@ -1169,13 +1173,14 @@
     </div>
 
     <div class="mobile-nav-footer">
-      <div class="mobile-nav-socials">
-        <a href="https://github.com/zhsaikot" target="_blank" rel="noopener noreferrer" class="mobile-nav-social-link">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/mdziaulhasan/" target="_blank" rel="noopener noreferrer" class="mobile-nav-social-link">LinkedIn ↗</a>
-        <a href="https://profiles.wordpress.org/zhsaikot/" target="_blank" rel="noopener noreferrer" class="mobile-nav-social-link">WordPress.org ↗</a>
-      </div>
+      <a href="mailto:zhsaikot@gmail.com" class="mobile-contact-pill">zhsaikot@gmail.com</a>
+      <a href="/book-consultation" class="btn btn-primary" style="width: 100%;">
+        Start a Project <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
+
+  <!-- GLOBAL:HEADER:END -->
 
   <main id="main-content">
     <!-- ====================================================================
@@ -1730,27 +1735,27 @@
   </div>
 
   <!-- Site Footer -->
+  <!-- GLOBAL:FOOTER:START -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-copy">
         <div>© 2026 MD. Ziaul Hasan. All rights reserved.</div>
-        <div style="color: var(--text-muted); font-size: 0.8125rem; margin-top: 2px;">
-          WordPress Developer · Web Designer · Digital Experience Builder
-        </div>
+        <div style="color: var(--text-muted); font-size: 0.8125rem; margin-top: 2px;">WordPress Developer · Web Designer</div>
       </div>
 
       <nav class="footer-nav" aria-label="Footer Navigation">
-        <a href="/#plugin" class="footer-link">Plugins</a>
         <a href="/#work" class="footer-link">Work</a>
+        <a href="/#tools" class="footer-link">Tools</a>
         <a href="/#services" class="footer-link">Services</a>
         <a href="/#about" class="footer-link">About</a>
         <a href="/#experience" class="footer-link">Experience</a>
-        <a href="/book-consultation" class="footer-link">Book a Call</a>
+        <a href="/#consultation" class="footer-link">Book a Call</a>
         <a href="/#contact" class="footer-link">Contact</a>
         <a href="/privacypolicy" class="footer-link">Privacy Policy</a>
       </nav>
     </div>
   </footer>
+  <!-- GLOBAL:FOOTER:END -->
 
   <!-- Floating Back to Top Button -->
   <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top of page" title="Back to top">
