@@ -973,10 +973,13 @@
   const modalOverlay = document.getElementById('caseStudyModal');
   const modalCloseBtn = document.getElementById('modalCloseBtn');
   const modalContentContainer = document.getElementById('modalContent');
+  let lastFocusedTrigger = null;
 
   function openCaseStudy(projectId) {
     const data = caseStudies[projectId];
     if (!data || !modalContentContainer) return;
+
+    lastFocusedTrigger = document.activeElement;
 
     modalContentContainer.innerHTML = `
       <img src="${data.image}" alt="${data.title} - Detailed Website Case Study Architecture Preview" title="${data.title} - Detailed Website Case Study Architecture Preview" role="img" class="modal-hero-image" loading="lazy" width="1280" height="800">
@@ -1029,13 +1032,23 @@
     `;
 
     modalOverlay.classList.add('active');
+    modalOverlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+
+    if (modalCloseBtn) {
+      requestAnimationFrame(() => modalCloseBtn.focus());
+    }
   }
 
   function closeCaseStudy() {
     if (!modalOverlay) return;
     modalOverlay.classList.remove('active');
+    modalOverlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+      lastFocusedTrigger = null;
+    }
   }
 
   window.openCaseStudyModal = openCaseStudy;
@@ -1048,8 +1061,28 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+      if (!modalOverlay.classList.contains('active')) return;
+
+      if (e.key === 'Escape') {
         closeCaseStudy();
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        const focusables = modalOverlay.querySelectorAll(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables.length) return;
+        const firstEl = focusables[0];
+        const lastEl = focusables[focusables.length - 1];
+
+        if (e.shiftKey && document.activeElement === firstEl) {
+          e.preventDefault();
+          lastEl.focus();
+        } else if (!e.shiftKey && document.activeElement === lastEl) {
+          e.preventDefault();
+          firstEl.focus();
+        }
       }
     });
   }

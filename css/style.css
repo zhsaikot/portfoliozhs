@@ -20,7 +20,7 @@
 
   --text-primary: #F5F5F2;
   --text-secondary: #A1A1A1;
-  --text-muted: #666666;
+  --text-muted: #8C8C8C;
   --text-inverse: #0B0B0B;
 
   --border-subtle: rgba(255, 255, 255, 0.07);
@@ -2837,16 +2837,23 @@ body.has-cursor-view .cursor-dot {
 }
 
 .slider-dot {
+  position: relative;
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.35);
   border: none;
   padding: 0;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
   -webkit-tap-highlight-color: transparent;
   flex-shrink: 0;
+}
+
+.slider-dot::after {
+  content: '';
+  position: absolute;
+  inset: -11px -9px;
 }
 
 .slider-dot:hover {
