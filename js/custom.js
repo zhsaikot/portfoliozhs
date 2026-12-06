@@ -1858,6 +1858,83 @@
     evaluateScrollPosition();
   }
 
+  /* ------------------------------------------------------------------------
+     17. HERO 2D <-> 3D ISOMETRIC CONTRIBUTION GRAPH (FIGMA RIFF)
+     ------------------------------------------------------------------------ */
+  function initHeroContrib3D() {
+    const grid = document.getElementById('contribGrid');
+    const shell = document.getElementById('contribCardShell');
+    const toggleBtn = document.getElementById('contribToggleBtn');
+    const toggleLabel = document.getElementById('contribToggleLabel');
+    const readout = document.getElementById('contribHoverReadout');
+    if (!grid || !shell || !toggleBtn) return;
+
+    const cols = 16;
+    const rows = 7;
+    const heightMap = [4, 14, 26, 38, 52];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const frag = document.createDocumentFragment();
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        // Deterministic organic activity pattern matching high-output developer rhythm
+        const seed = Math.sin((c + 1) * 12.9898 + (r + 1) * 78.233) * 43758.5453;
+        const frac = seed - Math.floor(seed);
+        let level = 0;
+        if (frac > 0.84) level = 4;
+        else if (frac > 0.64) level = 3;
+        else if (frac > 0.40) level = 2;
+        else if (frac > 0.16) level = 1;
+
+        const cell = document.createElement('div');
+        cell.className = `contrib-cell level-${level}`;
+        cell.style.setProperty('--target-h', `${heightMap[level]}px`);
+        cell.style.setProperty('--delay', `${(c * 16 + r * 12)}ms`);
+
+        const commits = level === 0 ? 0 : level * 4 + Math.floor(frac * 5);
+        const monthName = months[Math.min(11, Math.floor((c / cols) * 12))];
+        const dayNum = ((c * 7 + r) % 28) + 1;
+        cell.dataset.info = `${commits} commits · ${monthName} ${dayNum}`;
+
+        cell.innerHTML =
+          '<span class="contrib-face-top"></span>' +
+          '<span class="contrib-face-front"></span>' +
+          '<span class="contrib-face-right"></span>';
+
+        cell.addEventListener('mouseenter', () => {
+          if (readout) readout.textContent = cell.dataset.info;
+        }, { passive: true });
+
+        frag.appendChild(cell);
+      }
+    }
+
+    grid.innerHTML = '';
+    grid.appendChild(frag);
+
+    grid.addEventListener('mouseleave', () => {
+      if (readout) readout.textContent = 'A year of showing up.';
+    }, { passive: true });
+
+    let is3D = !prefersReducedMotion;
+    if (!is3D) {
+      grid.classList.remove('is-3d');
+      shell.classList.remove('is-3d');
+      if (toggleLabel) toggleLabel.textContent = 'View in 3D';
+      toggleBtn.setAttribute('aria-pressed', 'false');
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      is3D = !is3D;
+      grid.classList.toggle('is-3d', is3D);
+      shell.classList.toggle('is-3d', is3D);
+      toggleBtn.setAttribute('aria-pressed', is3D ? 'true' : 'false');
+      if (toggleLabel) {
+        toggleLabel.textContent = is3D ? 'Back to 2D' : 'View in 3D';
+      }
+    });
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initCalendlyLazyLoader();
@@ -1866,6 +1943,7 @@
       initToolsCarousel();
       initTestimonialsCarousel();
       initBackToTop();
+      initHeroContrib3D();
     });
   } else {
     initCalendlyLazyLoader();
@@ -1874,6 +1952,7 @@
     initToolsCarousel();
     initTestimonialsCarousel();
     initBackToTop();
+    initHeroContrib3D();
   }
 
 })();

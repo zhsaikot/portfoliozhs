@@ -5622,3 +5622,370 @@ textarea.form-control {
     max-width: 100%;
   }
 }
+
+
+/* ==========================================================================
+   29. HERO 2-COLUMN SPATIAL GRID & 2D <-> 3D ISOMETRIC CONTRIBUTION GRAPH
+   ========================================================================== */
+.hero-spatial-grid {
+  max-width: var(--container-max) !important;
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  align-items: center;
+  gap: clamp(32px, 4vw, 60px);
+}
+
+.hero-copy-col {
+  min-width: 0;
+}
+
+.hero-spatial-grid .hero-headline {
+  font-size: clamp(2.2rem, 4.1vw, 3.85rem);
+  line-height: 1.04;
+}
+
+.hero-spatial-grid .hero-supporting-text {
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  max-width: 530px;
+}
+
+/* Contribution Widget Column */
+.hero-contrib-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.contrib-card-shell {
+  width: 100%;
+  max-width: 540px;
+  background: linear-gradient(165deg, rgba(24, 24, 29, 0.96) 0%, rgba(13, 13, 16, 0.98) 100%);
+  border: 1px solid rgba(229, 195, 120, 0.24);
+  border-radius: 22px;
+  padding: clamp(20px, 2.5vw, 28px);
+  box-shadow:
+    0 32px 70px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 40px rgba(229, 195, 120, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.contrib-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.contrib-eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.contrib-stat-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.contrib-stat-num {
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.contrib-stat-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.contrib-hover-readout {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+/* Axis Labels (fade out in 3D isometric view) */
+.contrib-months-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding-left: 24px;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  transition: opacity 0.45s ease;
+}
+
+.contrib-card-shell.is-3d .contrib-months-row,
+.contrib-card-shell.is-3d .contrib-weekdays {
+  opacity: 0;
+}
+
+.contrib-body-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contrib-weekdays {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 120px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: opacity 0.45s ease;
+  user-select: none;
+}
+
+/* 3D Perspective Stage */
+.contrib-grid-stage {
+  flex: 1;
+  position: relative;
+  perspective: 1150px;
+  min-height: 215px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contrib-floor-shadow {
+  position: absolute;
+  width: 78%;
+  height: 90px;
+  background: radial-gradient(ellipse at center, rgba(229, 195, 120, 0.16) 0%, rgba(0, 0, 0, 0.65) 55%, transparent 78%);
+  filter: blur(18px);
+  transform: translateY(42px);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  pointer-events: none;
+}
+
+.contrib-card-shell.is-3d .contrib-floor-shadow {
+  opacity: 1;
+}
+
+/* 16x7 Contribution Grid */
+.contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(16, 18px);
+  grid-template-rows: repeat(7, 18px);
+  gap: 5px;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg) rotateZ(0deg) scale(1);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.contrib-grid.is-3d {
+  transform: rotateX(56deg) rotateZ(-36deg) scale(0.84) translate3d(4px, -10px, 0);
+}
+
+/* Individual 3D Prism Cell */
+.contrib-cell {
+  --col-h: 0px;
+  --delay: 0ms;
+  --top-bg: #1E1F25;
+  --front-bg: #15161B;
+  --right-bg: #101115;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.contrib-grid.is-3d .contrib-cell {
+  --col-h: var(--target-h, 12px);
+}
+
+.contrib-cell.level-0 {
+  --top-bg: rgba(255, 255, 255, 0.06);
+  --front-bg: #17181D;
+  --right-bg: #121318;
+}
+.contrib-cell.level-1 {
+  --top-bg: #5E4E2B;
+  --front-bg: #45391E;
+  --right-bg: #332915;
+}
+.contrib-cell.level-2 {
+  --top-bg: #9C7E40;
+  --front-bg: #775F2E;
+  --right-bg: #5B4721;
+}
+.contrib-cell.level-3 {
+  --top-bg: #C9A554;
+  --front-bg: #9B7D3C;
+  --right-bg: #7A612C;
+}
+.contrib-cell.level-4 {
+  --top-bg: #F4DFB2;
+  --front-bg: #CFA958;
+  --right-bg: #A7853D;
+}
+
+.contrib-face-top {
+  position: absolute;
+  inset: 0;
+  background: var(--top-bg);
+  border-radius: 3px;
+  transform: translateZ(var(--col-h));
+  transition:
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--delay),
+    border-radius 0.5s ease,
+    box-shadow 0.25s ease,
+    filter 0.2s ease;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.contrib-grid.is-3d .contrib-face-top {
+  border-radius: 1.5px;
+}
+
+.contrib-cell:hover .contrib-face-top {
+  filter: brightness(1.22);
+  box-shadow: 0 0 14px rgba(229, 195, 120, 0.55);
+}
+
+.contrib-face-front {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--col-h);
+  background: var(--front-bg);
+  transform-origin: bottom center;
+  transform: rotateX(-90deg);
+  transition: height 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--delay);
+  pointer-events: none;
+}
+
+.contrib-face-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--col-h);
+  height: 100%;
+  background: var(--right-bg);
+  transform-origin: right center;
+  transform: rotateY(90deg);
+  transition: width 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--delay);
+  pointer-events: none;
+}
+
+/* Legend Row */
+.contrib-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.contrib-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2.5px;
+  display: inline-block;
+}
+.contrib-swatch.level-0 { background: rgba(255, 255, 255, 0.08); }
+.contrib-swatch.level-1 { background: #5E4E2B; }
+.contrib-swatch.level-2 { background: #9C7E40; }
+.contrib-swatch.level-3 { background: #C9A554; }
+.contrib-swatch.level-4 { background: #F4DFB2; }
+
+/* View in 3D / Back to 2D Toggle Button */
+.contrib-toggle-wrap {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.contrib-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 26px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color: #0B0B0B;
+  font-family: var(--font-main);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(244, 223, 178, 0.6);
+  box-shadow: 0 10px 28px rgba(229, 195, 120, 0.25);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+}
+
+.contrib-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(229, 195, 120, 0.38);
+}
+
+.contrib-toggle-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+@media (max-width: 1023px) {
+  .hero-spatial-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  .contrib-grid {
+    grid-template-columns: repeat(16, 13px);
+    grid-template-rows: repeat(7, 13px);
+    gap: 4px;
+  }
+  .contrib-cell {
+    width: 13px;
+    height: 13px;
+  }
+  .contrib-grid.is-3d {
+    transform: rotateX(55deg) rotateZ(-34deg) scale(0.82) translate3d(0, -6px, 0);
+  }
+  .contrib-grid-stage {
+    min-height: 175px;
+  }
+  .contrib-card-top {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contrib-grid,
+  .contrib-face-top,
+  .contrib-face-front,
+  .contrib-face-right {
+    transition: none !important;
+  }
+}

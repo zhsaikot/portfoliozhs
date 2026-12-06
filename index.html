@@ -58,7 +58,7 @@
   </noscript>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261203b">
+  <link rel="stylesheet" href="css/style.css?v=20261206">
 
   <!-- JSON-LD Structured Data (Schema.org Extended Graph) -->
   <script type="application/ld+json">
@@ -698,41 +698,102 @@
       <div class="hero-ambient-glow-secondary" aria-hidden="true"></div>
       <div class="hero-grid-pattern" aria-hidden="true"></div>
 
-      <div class="container hero-content">
-        <!-- 1. Small Professional Eyebrow & Primary Semantic H1 -->
-        <div class="hero-eyebrow-wrapper">
-          <h1 class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            WordPress Developer &amp; Web Designer for Elementor Pro and WooCommerce
-          </h1>
+      <div class="container hero-content hero-spatial-grid">
+        <div class="hero-copy-col">
+          <!-- 1. Small Professional Eyebrow & Primary Semantic H1 -->
+          <div class="hero-eyebrow-wrapper">
+            <h1 class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              WordPress Developer &amp; Web Designer for Elementor Pro and WooCommerce
+            </h1>
+          </div>
+
+          <!-- 2. Dramatic Headline (Masked Line-by-Line Reveal) -->
+          <h2 class="hero-headline">
+            <span class="hero-line-mask">
+              <span class="hero-line-inner hero-line-1">I BUILD WEBSITES</span>
+            </span>
+            <span class="hero-line-mask">
+              <span class="hero-line-inner hero-line-2">THAT MAKE BUSINESSES</span>
+            </span>
+            <span class="hero-line-mask">
+              <span class="hero-line-inner hero-line-3 gold-line text-accent">LOOK EXPENSIVE.</span>
+            </span>
+          </h2>
+
+          <!-- 3. Supporting Text -->
+          <p class="hero-supporting-text">
+            WordPress development, modern web design, website maintenance, and performance optimization for businesses and clients.
+          </p>
+
+          <!-- 4. Primary & Secondary CTAs -->
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">
+              View My Work <span class="btn-icon" aria-hidden="true">↓</span>
+            </a>
+            <a href="/book-consultation" class="btn btn-secondary">
+              Start a Project <span class="btn-icon-up" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
 
-        <!-- 2. Dramatic Headline (Masked Line-by-Line Reveal) -->
-        <h2 class="hero-headline">
-          <span class="hero-line-mask">
-            <span class="hero-line-inner hero-line-1">I BUILD WEBSITES</span>
-          </span>
-          <span class="hero-line-mask">
-            <span class="hero-line-inner hero-line-2">THAT MAKE BUSINESSES</span>
-          </span>
-          <span class="hero-line-mask">
-            <span class="hero-line-inner hero-line-3 gold-line text-accent">LOOK EXPENSIVE.</span>
-          </span>
-        </h2>
+        <!-- 5. Interactive 2D <-> 3D Isometric Contribution Graph (Figma Riff) -->
+        <div class="hero-contrib-col" id="heroContribCol">
+          <div class="contrib-card-shell is-3d" id="contribCardShell">
+            <div class="contrib-card-top">
+              <div>
+                <div class="contrib-eyebrow">ACTIVITY / 2026</div>
+                <div class="contrib-stat-row">
+                  <span class="contrib-stat-num">1,284</span>
+                  <span class="contrib-stat-label">contributions</span>
+                </div>
+              </div>
+              <div class="contrib-hover-readout" id="contribHoverReadout" aria-live="polite">
+                A year of showing up.
+              </div>
+            </div>
 
-        <!-- 3. Supporting Text -->
-        <p class="hero-supporting-text">
-          WordPress development, modern web design, website maintenance, and performance optimization for businesses and clients.
-        </p>
+            <div class="contrib-months-row" aria-hidden="true">
+              <span>JAN</span>
+              <span>MAR</span>
+              <span>MAY</span>
+              <span>JUL</span>
+              <span>SEP</span>
+              <span>NOV</span>
+            </div>
 
-        <!-- 4. Primary & Secondary CTAs -->
-        <div class="hero-actions">
-          <a href="#work" class="btn btn-primary">
-            View My Work <span class="btn-icon" aria-hidden="true">↓</span>
-          </a>
-          <a href="/book-consultation" class="btn btn-secondary">
-            Start a Project <span class="btn-icon-up" aria-hidden="true">↗</span>
-          </a>
+            <div class="contrib-body-row">
+              <div class="contrib-weekdays" aria-hidden="true">
+                <span>M</span>
+                <span>W</span>
+                <span>F</span>
+              </div>
+
+              <div class="contrib-grid-stage">
+                <div class="contrib-floor-shadow" aria-hidden="true"></div>
+                <div class="contrib-grid is-3d" id="contribGrid" role="img" aria-label="Interactive 2026 activity heatmap showing 1,284 contributions">
+                  <!-- Populated dynamically by js/custom.js -->
+                </div>
+              </div>
+            </div>
+
+            <div class="contrib-legend-row" aria-hidden="true">
+              <span>Less</span>
+              <span class="contrib-swatch level-0"></span>
+              <span class="contrib-swatch level-1"></span>
+              <span class="contrib-swatch level-2"></span>
+              <span class="contrib-swatch level-3"></span>
+              <span class="contrib-swatch level-4"></span>
+              <span>More</span>
+            </div>
+          </div>
+
+          <div class="contrib-toggle-wrap">
+            <button type="button" class="contrib-toggle-btn" id="contribToggleBtn" aria-pressed="true">
+              <span class="contrib-toggle-icon" aria-hidden="true">◇</span>
+              <span id="contribToggleLabel">Back to 2D</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -3024,7 +3085,7 @@
   </button>
 
   <!-- JavaScript Engine -->
-  <script src="js/custom.js?v=20261203b" defer></script>
+  <script src="js/custom.js?v=20261206" defer></script>
 </body>
 
 </html>
