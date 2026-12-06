@@ -1947,8 +1947,17 @@
 
     renderGrid(fallbackDays, fallbackTotal);
 
-    // Live-refresh from @zhsaikot GitHub contributions API
+    // 1. Load daily-synced local JSON (zero CORS/rate-limit) + 2. Live API refresh
     if (typeof window.fetch === 'function') {
+      fetch('data/github-contributions.json')
+        .then(res => (res.ok ? res.json() : null))
+        .then(localData => {
+          if (localData && Array.isArray(localData.days) && localData.days.length === 112) {
+            renderGrid(localData.days, localData.totalLastYear || fallbackTotal);
+          }
+        })
+        .catch(() => {});
+
       fetch('https://github-contributions-api.jogruber.de/v4/zhsaikot?y=last')
         .then(res => (res.ok ? res.json() : null))
         .then(data => {
@@ -1961,7 +1970,7 @@
             renderGrid(recent, total);
           }
         })
-        .catch(() => { /* Keep baked-in real snapshot silently */ });
+        .catch(() => { /* Keep local daily snapshot silently */ });
     }
 
     grid.addEventListener('mouseleave', () => {
