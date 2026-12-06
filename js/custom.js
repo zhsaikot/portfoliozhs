@@ -1859,7 +1859,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     17. HERO 2D <-> 3D ISOMETRIC CONTRIBUTION GRAPH (FIGMA RIFF)
+     17. HERO 2D <-> 3D ISOMETRIC GITHUB CONTRIBUTION GRAPH (LIVE @zhsaikot)
      ------------------------------------------------------------------------ */
   function initHeroContrib3D() {
     const grid = document.getElementById('contribGrid');
@@ -1867,34 +1867,67 @@
     const toggleBtn = document.getElementById('contribToggleBtn');
     const toggleLabel = document.getElementById('contribToggleLabel');
     const readout = document.getElementById('contribHoverReadout');
+    const statNum = document.getElementById('contribStatNum');
+    const monthsRow = document.getElementById('contribMonthsRow');
     if (!grid || !shell || !toggleBtn) return;
 
-    const cols = 16;
-    const rows = 7;
-    const heightMap = [4, 14, 26, 38, 52];
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const frag = document.createDocumentFragment();
+    const heightMap = [4, 15, 27, 40, 54];
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        // Deterministic organic activity pattern matching high-output developer rhythm
-        const seed = Math.sin((c + 1) * 12.9898 + (r + 1) * 78.233) * 43758.5453;
-        const frac = seed - Math.floor(seed);
-        let level = 0;
-        if (frac > 0.84) level = 4;
-        else if (frac > 0.64) level = 3;
-        else if (frac > 0.40) level = 2;
-        else if (frac > 0.16) level = 1;
+    // Real snapshot of github.com/zhsaikot (last 112 days, 681 yearly total) for instant 0ms render
+    const fallbackTotal = 681;
+    const fallbackDays = [
+      ["2026-08-17",0,0],["2026-08-18",13,2],["2026-08-19",0,0],["2026-08-20",0,0],["2026-08-21",12,2],["2026-08-22",0,0],["2026-08-23",0,0],
+      ["2026-08-24",0,0],["2026-08-25",4,1],["2026-08-26",2,1],["2026-08-27",12,2],["2026-08-28",0,0],["2026-08-29",0,0],["2026-08-30",0,0],
+      ["2026-08-31",0,0],["2026-09-01",33,4],["2026-09-02",13,2],["2026-09-03",0,0],["2026-09-04",0,0],["2026-09-05",8,2],["2026-09-06",0,0],
+      ["2026-09-07",0,0],["2026-09-08",0,0],["2026-09-09",5,1],["2026-09-10",2,1],["2026-09-11",0,0],["2026-09-12",0,0],["2026-09-13",0,0],
+      ["2026-09-14",0,0],["2026-09-15",15,3],["2026-09-16",16,3],["2026-09-17",17,3],["2026-09-18",0,0],["2026-09-19",0,0],["2026-09-20",2,1],
+      ["2026-09-21",13,2],["2026-09-22",11,2],["2026-09-23",4,1],["2026-09-24",0,0],["2026-09-25",0,0],["2026-09-26",0,0],["2026-09-27",13,2],
+      ["2026-09-28",9,2],["2026-09-29",7,2],["2026-09-30",3,1],["2026-10-01",15,3],["2026-10-02",16,3],["2026-10-03",0,0],["2026-10-04",2,1],
+      ["2026-10-05",0,0],["2026-10-06",0,0],["2026-10-07",3,1],["2026-10-08",4,1],["2026-10-09",0,0],["2026-10-10",3,1],["2026-10-11",12,2],
+      ["2026-10-12",0,0],["2026-10-13",12,2],["2026-10-14",5,1],["2026-10-15",0,0],["2026-10-16",0,0],["2026-10-17",0,0],["2026-10-18",34,4],
+      ["2026-10-19",9,2],["2026-10-20",16,3],["2026-10-21",18,3],["2026-10-22",27,4],["2026-10-23",3,1],["2026-10-24",0,0],["2026-10-25",5,1],
+      ["2026-10-26",1,1],["2026-10-27",0,0],["2026-10-28",26,4],["2026-10-29",0,0],["2026-10-30",0,0],["2026-10-31",15,3],["2026-11-01",5,1],
+      ["2026-11-02",8,2],["2026-11-03",5,1],["2026-11-04",5,1],["2026-11-05",24,4],["2026-11-06",0,0],["2026-11-07",0,0],["2026-11-08",4,1],
+      ["2026-11-09",0,0],["2026-11-10",4,1],["2026-11-11",18,3],["2026-11-12",4,1],["2026-11-13",0,0],["2026-11-14",2,1],["2026-11-15",1,1],
+      ["2026-11-16",3,1],["2026-11-17",0,0],["2026-11-18",2,1],["2026-11-19",2,1],["2026-11-20",3,1],["2026-11-21",0,0],["2026-11-22",19,3],
+      ["2026-11-23",9,2],["2026-11-24",0,0],["2026-11-25",5,1],["2026-11-26",17,3],["2026-11-27",0,0],["2026-11-28",0,0],["2026-11-29",10,2],
+      ["2026-11-30",5,1],["2026-12-01",11,2],["2026-12-02",5,1],["2026-12-03",10,2],["2026-12-04",1,1],["2026-12-05",0,0],["2026-12-06",1,1]
+    ];
+
+    function renderGrid(days, totalCount) {
+      if (statNum && typeof totalCount === 'number') {
+        statNum.textContent = totalCount.toLocaleString('en-US');
+      }
+
+      if (monthsRow && days.length) {
+        const seenMonths = [];
+        days.forEach(([dateStr]) => {
+          const m = parseInt(dateStr.slice(5, 7), 10) - 1;
+          const label = (monthNames[m] || '').toUpperCase();
+          if (label && seenMonths[seenMonths.length - 1] !== label) {
+            seenMonths.push(label);
+          }
+        });
+        const displayMonths = seenMonths.slice(-5);
+        monthsRow.innerHTML = displayMonths.map(m => `<span>${m}</span>`).join('');
+      }
+
+      const frag = document.createDocumentFragment();
+      days.forEach(([dateStr, count, level], idx) => {
+        const col = Math.floor(idx / 7);
+        const row = idx % 7;
+        const safeLevel = Math.max(0, Math.min(4, Number(level) || 0));
 
         const cell = document.createElement('div');
-        cell.className = `contrib-cell level-${level}`;
-        cell.style.setProperty('--target-h', `${heightMap[level]}px`);
-        cell.style.setProperty('--delay', `${(c * 16 + r * 12)}ms`);
+        cell.className = `contrib-cell level-${safeLevel}`;
+        cell.style.setProperty('--target-h', `${heightMap[safeLevel]}px`);
+        cell.style.setProperty('--delay', `${(col * 16 + row * 12)}ms`);
 
-        const commits = level === 0 ? 0 : level * 4 + Math.floor(frac * 5);
-        const monthName = months[Math.min(11, Math.floor((c / cols) * 12))];
-        const dayNum = ((c * 7 + r) % 28) + 1;
-        cell.dataset.info = `${commits} commits · ${monthName} ${dayNum}`;
+        const m = parseInt(dateStr.slice(5, 7), 10) - 1;
+        const d = parseInt(dateStr.slice(8, 10), 10);
+        const label = `${count} contribution${count === 1 ? '' : 's'} · ${monthNames[m] || ''} ${d}`;
+        cell.dataset.info = label;
 
         cell.innerHTML =
           '<span class="contrib-face-top"></span>' +
@@ -1906,14 +1939,33 @@
         }, { passive: true });
 
         frag.appendChild(cell);
-      }
+      });
+
+      grid.innerHTML = '';
+      grid.appendChild(frag);
     }
 
-    grid.innerHTML = '';
-    grid.appendChild(frag);
+    renderGrid(fallbackDays, fallbackTotal);
+
+    // Live-refresh from @zhsaikot GitHub contributions API
+    if (typeof window.fetch === 'function') {
+      fetch('https://github-contributions-api.jogruber.de/v4/zhsaikot?y=last')
+        .then(res => (res.ok ? res.json() : null))
+        .then(data => {
+          if (!data || !Array.isArray(data.contributions)) return;
+          const recent = data.contributions.slice(-112).map(d => [d.date, d.count, d.level]);
+          const total = data.total && typeof data.total.lastYear === 'number'
+            ? data.total.lastYear
+            : fallbackTotal;
+          if (recent.length === 112) {
+            renderGrid(recent, total);
+          }
+        })
+        .catch(() => { /* Keep baked-in real snapshot silently */ });
+    }
 
     grid.addEventListener('mouseleave', () => {
-      if (readout) readout.textContent = 'A year of showing up.';
+      if (readout) readout.textContent = 'Live GitHub Activity';
     }, { passive: true });
 
     let is3D = !prefersReducedMotion;
