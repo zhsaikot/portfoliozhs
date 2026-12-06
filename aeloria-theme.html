@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JJNGFNSKQ3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JJNGFNSKQ3');
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Primary Meta Tags -->
+  <title>Aeloria WordPress Theme | Editorial &amp; Magazine Blog Theme by MD. Ziaul Hasan</title>
+  <meta name="title" content="Aeloria WordPress Theme | Editorial &amp; Magazine Blog Theme by MD. Ziaul Hasan">
+  <meta name="description" content="Aeloria is a modern, lightweight editorial WordPress blog theme built for WordPress.org — featuring a dark-overlay hero banner, Featured Story spotlight, 2-column article grid, reading-time badges, and clean responsive typography.">
+  <meta name="keywords" content="Aeloria Theme, WordPress Blog Theme, Editorial WordPress Theme, Magazine WordPress Theme, WordPress.org Theme, MD Ziaul Hasan, zhsaikot">
+  <meta name="author" content="MD. Ziaul Hasan">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mdziaulhasan.com/aeloria-theme">
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mdziaulhasan.com/aeloria-theme">
+  <meta property="og:site_name" content="MD. Ziaul Hasan | Portfolio">
+  <meta property="og:title" content="Aeloria WordPress Theme — Editorial &amp; Magazine Blog Architecture">
+  <meta property="og:description" content="Lightweight editorial WordPress blog theme engineered for tech publications, engineering blogs, and high-readability content sites.">
+  <meta property="og:image" content="https://mdziaulhasan.com/images/aeloria-theme-preview.webp">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://mdziaulhasan.com/aeloria-theme">
+  <meta property="twitter:title" content="Aeloria WordPress Theme | MD. Ziaul Hasan">
+  <meta name="twitter:description" content="Editorial &amp; magazine-style WordPress blog theme with Featured Story spotlight, reading-time badges, and clean WordPress.org standards.">
+  <meta property="twitter:image" content="https://mdziaulhasan.com/images/aeloria-theme-preview.webp">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="images/ZH.ico">
+  <link rel="apple-touch-icon" href="images/ZH.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap">
+  </noscript>
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=20261203b">
+
+  <!-- Scoped Theme Showcase Styles -->
+  <style>
+    .plugin-hero {
+      padding-top: calc(var(--header-height) + 40px);
+      padding-bottom: 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plugin-specs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 32px;
+    }
+
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-full);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .spec-pill-gold {
+      background: rgba(229, 195, 120, 0.12);
+      border-color: var(--border-accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .spec-pill-green {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(34, 197, 94, 0.3);
+      color: #4ADE80;
+      font-weight: 700;
+    }
+
+    .dashboard-mockup-wrapper {
+      background: #0F0F12;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      cursor: zoom-in;
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease;
+    }
+
+    .dashboard-mockup-wrapper:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+    }
+
+    .mockup-chrome-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #17171B;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mockup-traffic-lights {
+      display: flex;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .traffic-light {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .tl-red { background: #EF4444; }
+    .tl-yellow { background: #F59E0B; }
+    .tl-green { background: #22C55E; }
+
+    .mockup-url-bar {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 5px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mockup-author-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(229, 195, 120, 0.12);
+      border: 1px solid var(--border-accent);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mockup-viewport {
+      position: relative;
+      background: #09090B;
+      overflow: hidden;
+    }
+
+    .mockup-viewport img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .mockup-overlay-hint {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      background: rgba(11, 11, 11, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-light);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.25s ease;
+    }
+
+    .dashboard-mockup-wrapper:hover .mockup-overlay-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bento-features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 40px 0 40px;
+    }
+
+    .bento-feature-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all var(--transition-fast);
+    }
+
+    .bento-feature-item:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-glow);
+    }
+
+    .bento-feature-item.wide-span-2 {
+      grid-column: span 2;
+    }
+
+    .bento-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: rgba(229, 195, 120, 0.1);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 20px;
+      color: var(--accent);
+    }
+
+    .bento-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .bento-text {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .theme-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 3vw, 40px);
+    }
+
+    .theme-specs-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .theme-specs-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.92rem;
+    }
+
+    .theme-specs-list li span:first-child {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .theme-specs-list li span:last-child {
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .install-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+    }
+
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 8, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 100000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-modal.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 1200px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      max-height: 86vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--text-inverse);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 2px solid #000;
+      z-index: 10;
+    }
+
+    @media (max-width: 992px) {
+      .bento-features-grid,
+      .theme-specs-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-feature-item.wide-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .mockup-author-badge {
+        display: none;
+      }
+      .install-box {
+        padding: 26px 18px;
+      }
+    }
+  </style>
+
+  <!-- SoftwareApplication Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://mdziaulhasan.com/aeloria-theme#theme",
+        "name": "Aeloria WordPress Theme",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "WordPress",
+        "softwareVersion": "1.0.1",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Modern editorial and magazine-style WordPress blog theme built for WordPress.org with dark-overlay hero banner, Featured Story spotlight, 2-column article grid, reading-time badges, and mobile-first responsiveness.",
+        "url": "https://mdziaulhasan.com/aeloria-theme",
+        "screenshot": "https://mdziaulhasan.com/images/aeloria-theme-preview.webp",
+        "author": {
+          "@type": "Person",
+          "name": "MD. Ziaul Hasan",
+          "url": "https://mdziaulhasan.com/"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Page Transition Veil -->
+  <div class="page-transition-veil"></div>
+
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- GLOBAL:HEADER:START -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand-link" href="/#home" aria-label="MD. Ziaul Hasan — Home">
+        <div class="brand-logo-mark">ZH</div>
+        <div class="brand-text">MD. Ziaul Hasan</div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="/#work" class="nav-link">Work</a>
+        <a href="/#testimonials" class="nav-link">Reviews</a>
+        <div class="nav-item-dropdown" id="pluginsDropdown">
+          <a href="/#plugin" class="nav-link nav-link-dropdown" id="pluginsDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-label="WordPress Plugins Menu">
+            <span>Plugins</span>
+            <svg class="nav-dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <!-- Mega Menu Dropdown -->
+          <div class="nav-mega-menu" role="menu" aria-label="Plugins Submenu">
+            <div class="nav-mega-header">
+              <span class="nav-mega-badge">WordPress.org Official Plugins</span>
+              <a href="/#plugin" class="nav-mega-all-link">Browse Section ↗</a>
+            </div>
+
+            <div class="nav-mega-grid">
+              <!-- Plugin 1: ZHS AI Alt Text Generator -->
+              <a href="/zhs-ai-alt-text-plugin" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/zhs-ai-alt-text-dashboard.webp" alt="ZHS AI Alt Text Generator" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">ZHS AI Alt Text Generator</span>
+                    <span class="nav-mega-tag tag-new">New v1.0.0</span>
+                  </div>
+                  <p class="nav-mega-card-desc">AI-powered image alt text & SEO with OpenAI, Gemini & offline engine.</p>
+                  <span class="nav-mega-card-footer">View Details <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+
+              <!-- Plugin 2: ZHS Site Audit & SEO Diagnostics -->
+              <a href="/zhs-site-audit-plugin" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/zhs-site-audit-dashboard.webp" alt="ZHS Site Audit & SEO Diagnostics" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">ZHS Site Audit & Diagnostics</span>
+                    <span class="nav-mega-tag tag-verified">WP.org Verified</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Comprehensive on-site SEO diagnostics, Core Web Vitals & security auditing.</p>
+                  <span class="nav-mega-card-footer">View Details <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+                <div class="nav-item-dropdown" id="toolsDropdown">
+          <a href="/#tools" class="nav-link nav-link-dropdown" id="toolsDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-label="Free Web Tools Menu">
+            <span>Tools</span>
+            <svg class="nav-dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <!-- Tools Mega Menu Dropdown -->
+          <div class="nav-mega-menu" role="menu" aria-label="Web Tools Submenu">
+            <div class="nav-mega-header">
+              <span class="nav-mega-badge">Free Web Utilities &amp; Lab</span>
+              <a href="/#tools" class="nav-mega-all-link">Browse Section ↗</a>
+            </div>
+
+            <div class="nav-mega-grid">
+              <!-- Tool 1: SpeedCheck zhs -->
+              <a href="/speedcheck-zhs-tool" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/tool-speedcheck-zhs.webp" alt="SpeedCheck zhs" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">SpeedCheck zhs</span>
+                    <span class="nav-mega-tag tag-new">Lighthouse v5</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Real-time Google PageSpeed &amp; Core Web Vitals dual mobile/desktop audits.</p>
+                  <span class="nav-mega-card-footer">View Details <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+
+              <!-- Tool 2: PixelShield -->
+              <a href="/pixelshield-tool" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/tool-pixelshield.webp" alt="PixelShield Private Media Lab" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">PixelShield Media Lab</span>
+                    <span class="nav-mega-tag tag-verified">Zero-Server</span>
+                  </div>
+                  <p class="nav-mega-card-desc">100% client-side 9-in-1 image compressor, EXIF stripper &amp; PDF studio.</p>
+                  <span class="nav-mega-card-footer">View Details <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+              <!-- Tool 3: CalcHub -->
+              <a href="/calchub-tool" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/tool-calchub.webp" alt="CalcHub All-in-One Calculator Hub" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">CalcHub Calculator Hub</span>
+                    <span class="nav-mega-tag tag-new">18 Calculators</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Ad-free global &amp; BD finance, GPA, MFS, loan EMI &amp; unit calculators.</p>
+                  <span class="nav-mega-card-footer">View Details <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item-dropdown" id="servicesDropdown">
+          <a href="/services" class="nav-link nav-link-dropdown" id="servicesDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-label="Core Engineering Services Menu">
+            <span>Services</span>
+            <svg class="nav-dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <!-- Services Mega Menu Dropdown -->
+          <div class="nav-mega-menu" role="menu" aria-label="Services Submenu">
+            <div class="nav-mega-header">
+              <span class="nav-mega-badge">Core Engineering Services</span>
+              <a href="/services" class="nav-mega-all-link">Browse All ↗</a>
+            </div>
+
+            <div class="nav-mega-grid">
+              <!-- Service 1: Custom Website Building -->
+              <a href="/custom-website-building" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/project-growth-gurus.webp" alt="Custom Website Building" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">Custom Website Building</span>
+                    <span class="nav-mega-tag tag-verified">600+ Builds</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Bespoke Elementor Pro, corporate portals &amp; WooCommerce stores.</p>
+                  <span class="nav-mega-card-footer">Explore Service <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+
+              <!-- Service 2: WordPress Speed Optimization -->
+              <a href="/wordpress-speed-optimization" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/zhs-site-audit-dashboard.webp" alt="WordPress Speed Optimization" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">Speed &amp; Core Web Vitals</span>
+                    <span class="nav-mega-tag tag-verified">95+ Speed</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Sub-second load times, critical CSS extraction &amp; zero layout shifts.</p>
+                  <span class="nav-mega-card-footer">Explore Service <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+
+              <!-- Service 3: WordPress Website Maintenance -->
+              <a href="/wordpress-site-maintenance" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/project-ch-safety.webp" alt="WordPress Website Maintenance" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">Website Maintenance &amp; Care</span>
+                    <span class="nav-mega-tag tag-verified">Retainers</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Weekly offsite backups, safe staging updates &amp; 24/7 uptime monitoring.</p>
+                  <span class="nav-mega-card-footer">Explore Service <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+
+              <!-- Service 4: Custom Plugin Development -->
+              <a href="/custom-plugin-development" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/zhs-ai-alt-text-banner.webp" alt="Custom Plugin Development" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">Custom Plugin Development</span>
+                    <span class="nav-mega-tag tag-verified">WP.org Author</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Bespoke PHP plugins, REST API webhooks &amp; custom WP admin tools.</p>
+                  <span class="nav-mega-card-footer">Explore Service <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+              <!-- Service 5: WooCommerce E-Commerce -->
+              <a href="/woocommerce-development" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/project-select-the-best.webp" alt="WooCommerce E-Commerce" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">WooCommerce E-Commerce</span>
+                    <span class="nav-mega-tag tag-verified">E-Commerce</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Custom store architecture, checkout UX &amp; gateways.</p>
+                  <span class="nav-mega-card-footer">Explore Service <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+
+              <!-- Service 6: Shopify Store & Maintenance -->
+              <a href="/shopify-store-development" class="nav-mega-card" role="menuitem">
+                <div class="nav-mega-thumb">
+                  <img src="images/project-magic-gel-usa.webp" alt="Shopify Store &amp; Maintenance" width="78" height="48" loading="lazy">
+                </div>
+                <div class="nav-mega-card-body">
+                  <div class="nav-mega-card-header">
+                    <span class="nav-mega-card-title">Shopify Store &amp; Maintenance</span>
+                    <span class="nav-mega-tag tag-verified">Shopify OS 2.0</span>
+                  </div>
+                  <p class="nav-mega-card-desc">Full store design, custom Liquid theming &amp; retainers.</p>
+                  <span class="nav-mega-card-footer">Explore Service <span class="nav-arrow">→</span></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="/#process" class="nav-link">Process</a>
+        <a href="/#about" class="nav-link">About</a>
+        <a href="/#experience" class="nav-link">Experience</a>
+        <a href="/#consultation" class="nav-link nav-link-highlight" aria-label="Book a Free 30-Min Strategy Call">
+          <span class="nav-pulse-dot" aria-hidden="true"></span>
+          <span>Book a Call</span>
+          <span class="nav-highlight-badge">Free</span>
+        </a>
+        <a href="/#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Desktop Header CTA -->
+      <div class="header-cta">
+        <a href="/book-consultation" class="btn btn-primary">
+          Start a Project <span class="btn-icon-up" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- Hamburger Button for Mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" id="mobileMenu" aria-hidden="true">
+    <!-- Mobile Menu Top Bar with Brand & Close Button -->
+    <div class="mobile-nav-top">
+      <a class="brand-link" href="/#home" aria-label="MD. Ziaul Hasan — Home">
+        <div class="brand-logo-mark">ZH</div>
+        <div class="brand-text">MD. Ziaul Hasan</div>
+      </a>
+      <button class="mobile-nav-close" id="mobileNavClose" type="button" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-links">
+      <a href="/#home" class="mobile-nav-link">Home <span aria-hidden="true">→</span></a>
+      <a href="/#work" class="mobile-nav-link">Work <span aria-hidden="true">→</span></a>
+      <a href="/#testimonials" class="mobile-nav-link">Reviews <span aria-hidden="true">→</span></a>
+      <div class="mobile-nav-item-dropdown">
+        <div class="mobile-nav-dropdown-trigger">
+          <a href="/#plugin" class="mobile-nav-link">Plugins</a>
+          <button type="button" class="mobile-dropdown-toggle-btn" aria-label="Toggle Plugins Submenu" aria-expanded="false">
+            <svg class="mobile-dropdown-chevron" width="12" height="8" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mobile-nav-sublist">
+          <a href="/zhs-ai-alt-text-plugin" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/zhs-ai-alt-text-dashboard.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">ZHS AI Alt Text Generator</span>
+              <span class="mobile-subitem-tag">New v1.0.0</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+          <a href="/zhs-site-audit-plugin" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/zhs-site-audit-dashboard.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">ZHS Site Audit & Diagnostics</span>
+              <span class="mobile-subitem-tag">WP.org Verified</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+        </div>
+      </div>
+            <div class="mobile-nav-item-dropdown">
+        <div class="mobile-nav-dropdown-trigger">
+          <a href="/#tools" class="mobile-nav-link">Tools</a>
+          <button type="button" class="mobile-dropdown-toggle-btn" aria-label="Toggle Tools Submenu" aria-expanded="false">
+            <svg class="mobile-dropdown-chevron" width="12" height="8" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mobile-nav-sublist">
+          <a href="/speedcheck-zhs-tool" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/tool-speedcheck-zhs.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">SpeedCheck zhs</span>
+              <span class="mobile-subitem-tag">Lighthouse v5</span>
+            </div>
+            <span class="mobile-subitem-arrow">↗</span>
+          </a>
+          <a href="/pixelshield-tool" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/tool-pixelshield.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">PixelShield Media Lab</span>
+              <span class="mobile-subitem-tag">Zero-Server</span>
+            </div>
+            <span class="mobile-subitem-arrow">↗</span>
+          </a>
+          <a href="/calchub-tool" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/tool-calchub.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">CalcHub Calculator Hub</span>
+              <span class="mobile-subitem-tag">18 Calculators</span>
+            </div>
+            <span class="mobile-subitem-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="mobile-nav-item-dropdown">
+        <div class="mobile-nav-dropdown-trigger">
+          <a href="/services" class="mobile-nav-link">Services</a>
+          <button type="button" class="mobile-dropdown-toggle-btn" aria-label="Toggle Services Submenu" aria-expanded="false">
+            <svg class="mobile-dropdown-chevron" width="12" height="8" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mobile-nav-sublist">
+          <a href="/custom-website-building" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/project-growth-gurus.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">Custom Website Building</span>
+              <span class="mobile-subitem-tag">600+ Builds</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+          <a href="/wordpress-speed-optimization" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/zhs-site-audit-dashboard.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">Speed &amp; Core Web Vitals</span>
+              <span class="mobile-subitem-tag">95+ Speed</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+          <a href="/wordpress-site-maintenance" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/project-ch-safety.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">Website Maintenance &amp; Care</span>
+              <span class="mobile-subitem-tag">Retainers</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+          <a href="/custom-plugin-development" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/zhs-ai-alt-text-banner.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">Custom Plugin Development</span>
+              <span class="mobile-subitem-tag">WP.org Author</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+          <a href="/woocommerce-development" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/project-select-the-best.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">WooCommerce E-Commerce</span>
+              <span class="mobile-subitem-tag">E-Commerce</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+          <a href="/shopify-store-development" class="mobile-nav-subitem">
+            <div class="mobile-subitem-thumb">
+              <img src="images/project-magic-gel-usa.webp" alt="" width="44" height="28" loading="lazy">
+            </div>
+            <div class="mobile-subitem-text">
+              <span class="mobile-subitem-title">Shopify Store &amp; Care</span>
+              <span class="mobile-subitem-tag">Shopify OS 2.0</span>
+            </div>
+            <span class="mobile-subitem-arrow">→</span>
+          </a>
+        </div>
+      </div>
+      <a href="/#process" class="mobile-nav-link">Process <span aria-hidden="true">→</span></a>
+      <a href="/#about" class="mobile-nav-link">About <span aria-hidden="true">→</span></a>
+      <a href="/#experience" class="mobile-nav-link">Experience <span aria-hidden="true">→</span></a>
+      <a href="/#consultation" class="mobile-nav-link mobile-nav-highlight">
+        <span class="highlight-title">
+          <span class="highlight-pulse" aria-hidden="true"></span>
+          Book a Call
+        </span>
+        <span class="highlight-badge">
+          Free 30-Min <span class="highlight-arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+      <a href="/#contact" class="mobile-nav-link">Contact <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="mobile-nav-footer">
+      <a href="mailto:zhsaikot@gmail.com" class="mobile-contact-pill">zhsaikot@gmail.com</a>
+      <a href="/book-consultation" class="btn btn-primary" style="width: 100%;">
+        Start a Project <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- GLOBAL:HEADER:END -->
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="plugin-hero">
+      <div class="container">
+        <a href="/#plugin" class="service-back-link" style="display:inline-flex;align-items:center;gap:8px;color:var(--text-secondary);font-size:0.875rem;font-weight:600;margin-bottom:20px;">
+          <span aria-hidden="true">←</span> Back to Plugins &amp; Themes
+        </a>
+
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          WORDPRESS.ORG SUBMISSION • EDITORIAL BLOG THEME V1.0.1
+        </div>
+
+        <h1 class="section-title" style="font-size: clamp(2.2rem, 4.8vw, 3.8rem); margin-bottom: 18px;">
+          Aeloria <span class="text-accent">WordPress Theme</span>
+        </h1>
+
+        <p class="section-subtitle" style="max-width: 780px;">
+          A modern, lightweight editorial &amp; magazine-style WordPress blog theme crafted for engineering blogs, digital publications, and long-form writers — featuring a full-width dark-overlay hero, Featured Story spotlight, 2-column post grid, reading-time badges, and strict WordPress.org theme review compliance.
+        </p>
+
+        <div class="plugin-specs-bar">
+          <span class="spec-pill spec-pill-gold">✨ Version 1.0.1</span>
+          <span class="spec-pill spec-pill-green">✓ WordPress.org Guidelines Ready</span>
+          <span class="spec-pill">📰 Editorial &amp; Magazine Layout</span>
+          <span class="spec-pill">⚡ Lightweight Modular CSS</span>
+        </div>
+
+        <div class="hero-actions" style="margin-bottom: 44px;">
+          <a href="https://github.com/zhsaikot/blog-theme-wp" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            View Theme on GitHub <span class="btn-icon-up" aria-hidden="true">↗</span>
+          </a>
+          <a href="/book-consultation" class="btn btn-secondary">
+            Request Custom Theme Build <span class="btn-icon-up" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Primary Theme Screenshot Showcase -->
+        <div class="dashboard-mockup-wrapper" id="dashboardScreenshotTrigger" role="button" tabindex="0" aria-label="Inspect full Aeloria WordPress Theme hero and featured story interface">
+          <div class="mockup-chrome-bar">
+            <div class="mockup-traffic-lights" aria-hidden="true">
+              <span class="traffic-light tl-red"></span>
+              <span class="traffic-light tl-yellow"></span>
+              <span class="traffic-light tl-green"></span>
+            </div>
+            <div class="mockup-url-bar">wp-content/themes/blog-theme-wp • Aeloria Theme v1.0.1</div>
+            <div class="mockup-author-badge">EDITORIAL BLOG THEME</div>
+          </div>
+          <div class="mockup-viewport">
+            <img src="images/aeloria-theme-preview.webp" alt="Aeloria WordPress Theme Hero Banner, Featured Story Card, and Sidebar" width="1440" height="900">
+            <div class="mockup-overlay-hint">
+              <span>🔍 Click to Inspect Full Interface</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Architecture Highlights -->
+    <section class="section-padding" style="padding-top: 30px; padding-bottom: 50px;">
+      <div class="container">
+        <header class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            THEME ARCHITECTURE &amp; FEATURES
+          </div>
+          <h2 class="section-title">CRAFTED FOR <span class="text-accent">READABILITY &amp; SPEED</span></h2>
+        </header>
+
+        <div class="bento-features-grid">
+          <div class="bento-feature-item wide-span-2">
+            <div class="bento-icon-box" aria-hidden="true">📰</div>
+            <div>
+              <h3 class="bento-title">Editorial Hero &amp; Featured Story Spotlight</h3>
+              <p class="bento-text">
+                Opens with a full-width dark-overlay hero banner featuring category pills, reading-time badges, and an author/date chip, followed immediately by a horizontal split Featured Story card highlighting your flagship article with instant visual hierarchy.
+              </p>
+            </div>
+          </div>
+
+          <div class="bento-feature-item">
+            <div class="bento-icon-box" aria-hidden="true">📐</div>
+            <div>
+              <h3 class="bento-title">2-Column Article Grid</h3>
+              <p class="bento-text">
+                Balanced 2-column post feed with clean card borders, category badges, comment counts, and graceful text-only layout support when posts have no featured image.
+              </p>
+            </div>
+          </div>
+
+          <div class="bento-feature-item">
+            <div class="bento-icon-box" aria-hidden="true">⏱️</div>
+            <div>
+              <h3 class="bento-title">Built-In Reading Time</h3>
+              <p class="bento-text">
+                Automatically displays estimated reading time badges alongside author attribution and publication dates on hero banners, featured cards, and grid articles.
+              </p>
+            </div>
+          </div>
+
+          <div class="bento-feature-item">
+            <div class="bento-icon-box" aria-hidden="true">🔍</div>
+            <div>
+              <h3 class="bento-title">Search Modal &amp; Widget Sidebar</h3>
+              <p class="bento-text">
+                Includes a sticky header search trigger, dedicated right sidebar supporting Search, Recent Posts, Recent Comments, Archives, and Categories widgets.
+              </p>
+            </div>
+          </div>
+
+          <div class="bento-feature-item wide-span-2">
+            <div class="bento-icon-box" aria-hidden="true">🛡️</div>
+            <div>
+              <h3 class="bento-title">Modular CSS &amp; WordPress.org Standards</h3>
+              <p class="bento-text">
+                Structured with clean, modular stylesheet enqueues (<code>aeloria-style</code>, <code>aeloria-main</code>, <code>aeloria-responsive</code>), semantic HTML5 landmarks, mobile hamburger drawer navigation, and scroll-to-top accessibility.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Grid + Technical Specs -->
+        <div class="theme-specs-grid">
+          <div>
+            <div class="eyebrow" style="margin-bottom: 10px;">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              TECHNICAL SPECIFICATIONS
+            </div>
+            <h3 class="bento-title" style="font-size: 1.55rem; margin-bottom: 18px;">Built for Clean Publishing</h3>
+            <ul class="theme-specs-list">
+              <li><span>Theme Name</span><span>Aeloria Theme</span></li>
+              <li><span>Theme Slug</span><span>blog-theme-wp</span></li>
+              <li><span>Current Version</span><span>1.0.1</span></li>
+              <li><span>Primary Category</span><span>Editorial / Magazine Blog</span></li>
+              <li><span>Layout Architecture</span><span>Hero + Featured Split + 2-Col Grid + Sidebar</span></li>
+              <li><span>Target Distribution</span><span>WordPress.org Theme Directory</span></li>
+            </ul>
+          </div>
+
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-default);">
+            <img src="images/aeloria-theme-grid.webp" alt="Aeloria WordPress Theme 2-Column Article Grid and Footer" width="1440" height="900" loading="lazy" style="width: 100%; height: auto; display: block;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding" style="padding-top: 20px; padding-bottom: 60px;">
+      <div class="container container-narrow">
+        <header class="section-header text-center">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            FREQUENTLY ASKED QUESTIONS
+          </div>
+          <h2 class="section-title">THEME <span class="text-accent">QUESTIONS</span></h2>
+        </header>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What kind of websites is Aeloria Theme designed for?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Aeloria is purpose-built for editorial blogs, engineering/developer publications, tech magazines, and content-first websites that value typography and fast scanning.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Does Aeloria work cleanly without featured images on every post?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Yes. Cards automatically adapt into a clean, balanced text-only layout when a post has no featured image, preventing broken layouts or awkward empty spaces.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Is the theme mobile-responsive and accessible?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Yes. On mobile viewports, the header switches to a clean hamburger navigation drawer, the Featured Story stacks vertically, and the 2-column grid collapses smoothly to a single-column feed.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Can you customize Aeloria or build a bespoke WordPress theme for my brand?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Absolutely. You can book a free 30-minute strategy call to discuss custom WordPress theme engineering, child-theme branding, or editorial migrations.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Conversion Banner -->
+    <section class="section-padding" style="padding-top: 10px; padding-bottom: 90px;">
+      <div class="container">
+        <div class="install-box" style="text-align: center; border-color: var(--border-accent);">
+          <div class="eyebrow" style="justify-content: center;">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            CUSTOM WORDPRESS ENGINEERING
+          </div>
+          <h2 class="section-title" style="font-size: clamp(1.75rem, 3.2vw, 2.5rem); margin-bottom: 14px;">
+            NEED A BESPOKE <span class="text-accent">WORDPRESS THEME?</span>
+          </h2>
+          <p class="section-subtitle" style="margin: 0 auto 28px; max-width: 620px;">
+            From WordPress.org-compliant editorial themes to high-converting Elementor Pro and WooCommerce builds, let's engineer something fast and memorable.
+          </p>
+          <div class="hero-actions" style="justify-content: center;">
+            <a href="https://github.com/zhsaikot/blog-theme-wp" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              View Aeloria on GitHub <span class="btn-icon-up" aria-hidden="true">↗</span>
+            </a>
+            <a href="/book-consultation" class="btn btn-secondary">
+              Book a Free Strategy Call <span class="btn-icon-up" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Full screen Aeloria theme preview">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxCloseBtn" type="button" aria-label="Close preview">✕</button>
+      <img src="images/aeloria-theme-preview.webp" alt="Aeloria WordPress Theme Full Interface">
+    </div>
+  </div>
+
+  <!-- GLOBAL:FOOTER:START -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <div>© 2026 MD. Ziaul Hasan. All rights reserved.</div>
+        <div style="color: var(--text-muted); font-size: 0.8125rem; margin-top: 2px;">WordPress Developer · Web Designer</div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="/#work" class="footer-link">Work</a>
+        <a href="/#tools" class="footer-link">Tools</a>
+        <a href="/services" class="footer-link">Services</a>
+        <a href="/#about" class="footer-link">About</a>
+        <a href="/#experience" class="footer-link">Experience</a>
+        <a href="/#consultation" class="footer-link">Book a Call</a>
+        <a href="/#contact" class="footer-link">Contact</a>
+        <a href="/privacypolicy" class="footer-link">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+  <!-- GLOBAL:FOOTER:END -->
+
+  <!-- Floating Back to Top Button -->
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top of page" title="Back to top">
+    <svg class="back-to-top-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Core JavaScript Engine -->
+  <script src="js/custom.js?v=20261203b" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const item = this.closest('.faq-item');
+          const isActive = item.classList.contains('active');
+          document.querySelectorAll('.faq-item').forEach(el => {
+            el.classList.remove('active');
+            const q = el.querySelector('.faq-question');
+            if (q) q.setAttribute('aria-expanded', 'false');
+          });
+          if (!isActive) {
+            item.classList.add('active');
+            this.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      const trigger = document.getElementById('dashboardScreenshotTrigger');
+      const modal = document.getElementById('lightboxModal');
+      const closeBtn = document.getElementById('lightboxCloseBtn');
+      if (trigger && modal && closeBtn) {
+        const openModal = () => { modal.classList.add('active'); document.body.style.overflow = 'hidden'; closeBtn.focus(); };
+        const closeModal = () => { modal.classList.remove('active'); document.body.style.overflow = ''; trigger.focus(); };
+        trigger.addEventListener('click', openModal);
+        trigger.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); } });
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('active')) closeModal(); });
+      }
+    });
+  </script>
+</body>
+
+</html>
