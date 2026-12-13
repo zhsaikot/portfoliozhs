@@ -2843,11 +2843,11 @@ body.has-cursor-view .cursor-dot {
 .slider-pagination {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
+  justify-content: safe center;
+  gap: 2px;
   flex-wrap: nowrap;
   overflow-x: auto;
-  max-width: 190px;
+  max-width: 240px;
   scrollbar-width: none;
   padding: 4px 2px;
 }
@@ -2858,30 +2858,34 @@ body.has-cursor-view .cursor-dot {
 
 .slider-dot {
   position: relative;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.35);
-  border: none;
+  width: 24px;
+  height: 24px;
   padding: 0;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
   -webkit-tap-highlight-color: transparent;
   flex-shrink: 0;
 }
 
 .slider-dot::after {
   content: '';
-  position: absolute;
-  inset: -11px -9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.slider-dot:hover {
+.slider-dot:hover::after {
   background: rgba(229, 195, 120, 0.6);
 }
 
-.slider-dot.active,
-.slider-dot.is-active {
+.slider-dot.active::after,
+.slider-dot.is-active::after {
   width: 18px;
   border-radius: 999px;
   background: var(--accent);
@@ -3899,8 +3903,8 @@ textarea.form-control {
   .slider-pagination {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 5px;
+    justify-content: safe center;
+    gap: 2px;
     flex-wrap: nowrap;
     overflow-x: auto;
     max-width: 190px;
@@ -3913,23 +3917,33 @@ textarea.form-control {
   }
 
   .slider-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.25);
-    border: none;
+    width: 24px;
+    height: 24px;
     padding: 0;
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     -webkit-tap-highlight-color: transparent;
     flex-shrink: 0;
   }
 
-  .slider-dot:hover {
+  .slider-dot::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .slider-dot:hover::after {
     background: rgba(212, 163, 89, 0.6);
   }
 
-  .slider-dot.active {
+  .slider-dot.active::after {
     width: 18px;
     border-radius: 999px;
     background: var(--accent);
