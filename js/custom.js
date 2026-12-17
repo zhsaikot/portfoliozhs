@@ -232,8 +232,43 @@
   /* ------------------------------------------------------------------------
      04C. ACCORDION / FAQ COMPONENT HANDLER
      ------------------------------------------------------------------------ */
+  const setFaqState = (item, open) => {
+    const answer = item.querySelector('.faq-answer');
+    const qBtn = item.querySelector('.faq-question');
+    if (qBtn) qBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!answer) {
+      item.classList.toggle('active', open);
+      return;
+    }
+    if (open) {
+      item.classList.add('active');
+      answer.style.maxHeight = '0px';
+      void answer.offsetHeight;
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    } else {
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+      void answer.offsetHeight;
+      item.classList.remove('active');
+      answer.style.maxHeight = '0px';
+    }
+  };
+
+  document.querySelectorAll('.faq-item.active .faq-answer').forEach(answer => {
+    answer.style.maxHeight = 'none';
+  });
+
+  document.querySelectorAll('.faq-answer').forEach(answer => {
+    answer.addEventListener('transitionend', (e) => {
+      if (e.propertyName === 'max-height' && answer.closest('.faq-item.active')) {
+        answer.style.maxHeight = 'none';
+      }
+    });
+  });
+
   const faqQuestions = document.querySelectorAll('.faq-question');
   faqQuestions.forEach(btn => {
+    if (btn.dataset.faqBound === '1') return;
+    btn.dataset.faqBound = '1';
     btn.addEventListener('click', function () {
       const item = this.closest('.faq-item') || this.parentElement;
       if (!item) return;
@@ -243,22 +278,12 @@
       const parentList = item.closest('.faq-list') || item.parentElement;
       if (parentList) {
         parentList.querySelectorAll('.faq-item.active').forEach(activeItem => {
-          if (activeItem !== item) {
-            activeItem.classList.remove('active');
-            const qBtn = activeItem.querySelector('.faq-question');
-            if (qBtn) qBtn.setAttribute('aria-expanded', 'false');
-          }
+          if (activeItem !== item) setFaqState(activeItem, false);
         });
       }
 
       // Toggle current
-      if (isActive) {
-        item.classList.remove('active');
-        this.setAttribute('aria-expanded', 'false');
-      } else {
-        item.classList.add('active');
-        this.setAttribute('aria-expanded', 'true');
-      }
+      setFaqState(item, !isActive);
     });
   });
 
