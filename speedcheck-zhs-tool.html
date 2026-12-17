@@ -716,6 +716,7 @@
     }
 
     .faq-icon {
+      position: relative;
       width: 24px;
       height: 24px;
       border-radius: 50%;
@@ -724,10 +725,32 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      font-size: 0;
+      line-height: 1;
       color: var(--text-secondary);
       flex-shrink: 0;
       transition: transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: currentColor;
+      border-radius: 1px;
+    }
+
+    .faq-icon::before {
+      width: 10px;
+      height: 1.5px;
+    }
+
+    .faq-icon::after {
+      width: 1.5px;
+      height: 10px;
     }
 
     .faq-item.active .faq-icon {
@@ -1583,22 +1606,6 @@
   <script src="js/custom.js?v=20261203b" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.faq-question').forEach(btn => {
-        btn.addEventListener('click', function () {
-          const item = this.closest('.faq-item');
-          const isActive = item.classList.contains('active');
-          document.querySelectorAll('.faq-item').forEach(el => {
-            el.classList.remove('active');
-            const q = el.querySelector('.faq-question');
-            if (q) q.setAttribute('aria-expanded', 'false');
-          });
-          if (!isActive) {
-            item.classList.add('active');
-            this.setAttribute('aria-expanded', 'true');
-          }
-        });
-      });
-
       const trigger = document.getElementById('dashboardScreenshotTrigger');
       const modal = document.getElementById('lightboxModal');
       const closeBtn = document.getElementById('lightboxCloseBtn');
