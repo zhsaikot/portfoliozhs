@@ -26,6 +26,10 @@
   - Description: Multi-provider AI vision suite for WordPress automating image alt text generation for WCAG accessibility and Google Image SEO. Supports OpenAI (GPT-4o-mini), Google Gemini (1.5 Flash), Anthropic Claude (3.5 Sonnet), Alibaba Qwen (VL Max), and a 100% free offline category engine with non-blocking AJAX batch processing.
   - WordPress.org Plugin: https://wordpress.org/plugins/zhs-ai-alt-text-generator/
 
+## WordPress Themes
+- Aeloria WordPress Theme (Editorial & Magazine Blog Theme): https://mdziaulhasan.com/aeloria-theme
+  - Description: Modern, lightweight editorial WordPress blog theme built for WordPress.org — featuring a dark-overlay hero banner, Featured Story spotlight, 2-column article grid, reading-time badges, and clean responsive typography.
+
 ## Free Web Tools & Developer Lab
 - SpeedCheck zhs (Details): https://mdziaulhasan.com/speedcheck-zhs-tool
   - Live App: https://zhsaikot.github.io/web-speedcheck-zhs/
