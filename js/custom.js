@@ -619,18 +619,36 @@
 
     revealElements.forEach(el => revealObserver.observe(el));
 
-    // Instant safety check: eagerly reveal any elements already in or near viewport
-    const eagerCheck = () => {
+    // Reveal any elements currently in view OR already scrolled past (fixes hash-jump / End-key / fast-scroll)
+    const revealVisibleOrPassed = () => {
+      let pending = 0;
+      const triggerBottom = window.innerHeight * 1.1;
       revealElements.forEach(el => {
+        if (el.classList.contains('is-revealed')) return;
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 200 && rect.bottom > -200) {
+        if (rect.top <= triggerBottom) {
           el.classList.add('is-revealed');
+          revealObserver.unobserve(el);
+        } else {
+          pending++;
         }
       });
+      if (pending === 0) {
+        window.removeEventListener('scroll', onScrollReveal);
+      }
     };
-    eagerCheck();
-    setTimeout(eagerCheck, 120);
-    window.addEventListener('scroll', eagerCheck, { passive: true, once: true });
+    let revealRaf = 0;
+    const onScrollReveal = () => {
+      if (revealRaf) return;
+      revealRaf = requestAnimationFrame(() => {
+        revealRaf = 0;
+        revealVisibleOrPassed();
+      });
+    };
+    revealVisibleOrPassed();
+    setTimeout(revealVisibleOrPassed, 120);
+    window.addEventListener('scroll', onScrollReveal, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(revealVisibleOrPassed, 60));
   } else {
     revealElements.forEach(el => el.classList.add('is-revealed'));
   }
