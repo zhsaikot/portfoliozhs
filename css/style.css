@@ -6070,3 +6070,47 @@ textarea.form-control {
     transition: none !important;
   }
 }
+
+/* Project planning and standalone guides */
+.guide { max-width: 840px; padding-block: 9rem 5rem; }
+.guide h1, .guide h2 { line-height: 1.14; letter-spacing: -.04em; }
+.guide h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+.guide h2 { margin: 2.5rem 0 1rem; font-size: clamp(1.65rem, 4vw, 2.5rem); }
+.guide p { color: var(--text-secondary); margin: 1rem 0 1.6rem; line-height: 1.8; }
+.guide a:not(.btn), .guide output { color: var(--accent); text-decoration: underline; }
+.guide output { display: block; min-height: 3rem; text-decoration: none; }
+.guide details { padding-block: 1.2rem; border-top: 1px solid var(--border-default); }
+.guide summary { cursor: pointer; font-weight: 700; }
+.guide label { min-width: 0; }
+.guide input { margin-block: .5rem 1rem; }
+.guide .btn { margin-bottom: 1rem; }
+.more { text-align: center; margin-top: 2.5rem; }
+.footer-nav { flex-wrap: wrap; justify-content: center; }
+.hero-spatial-grid .about-portrait-wrapper { width: min(100%, 375px); margin: auto; }
+.btn-icon-up { font-family: system-ui, sans-serif; }
+@media(max-width: 768px) {
+  .hero-spatial-grid .about-portrait-wrapper { width: min(80%, 280px); }
+  .guide { padding-block: 7rem 3rem; }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+.mobile-contact { display: none; }
+@media (max-width: 768px) {
+  .mobile-contact {
+    position: fixed;
+    left: 12px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: 90;
+    background: #161514;
+    border: 1px solid var(--accent);
+    border-radius: 30px;
+    overflow: hidden;
+    font-size: .84rem;
+    font-weight: 700;
+  }
+  body:has(.back-to-top.is-visible):not(:has(input:focus, textarea:focus, .mobile-nav-overlay[aria-hidden="false"], .modal-overlay[aria-hidden="false"])) .mobile-contact { display: flex; }
+  .mobile-contact a { padding: 12px 14px; color: var(--accent); }
+  .mobile-contact a:first-child { color: #121212; background: var(--accent); }
+  body:has(.mobile-contact) { padding-bottom: 74px; }
+}

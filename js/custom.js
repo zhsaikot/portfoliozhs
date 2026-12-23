@@ -1068,7 +1068,7 @@
         <a href="${data.pageUrl}" class="btn btn-primary" ${data.pageUrl.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>
           ${data.pageUrl.startsWith('http') ? 'Visit Live Website ↗' : 'Open Dedicated Case Study Page →'}
         </a>
-        <a href="#contact" class="btn btn-secondary" onclick="window.closeCaseStudyModal()">
+        <a href="/#contact" class="btn btn-secondary" onclick="window.closeCaseStudyModal()">
           Build A Similar Project ↗
         </a>
       </div>
@@ -1166,27 +1166,15 @@
         return;
       }
 
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      const originalBtnText = submitBtn.innerHTML;
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `Sending Your Inquiry...`;
-      formStatus.style.display = 'none';
-
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnText;
-
-        formStatus.className = 'form-status-alert success';
-        formStatus.innerHTML = `
-          <strong>Thank you, ${name}!</strong> Your project inquiry has been received. I will review your requirements and respond within 24 hours. For urgent matters, you can also reach me directly via WhatsApp at +8801303387509.
-        `;
-
-        contactForm.reset();
-
-        setTimeout(() => {
-          formStatus.style.display = 'none';
-        }, 12000);
-      }, 850);
+      const subject = document.getElementById('formType').value;
+      const message = [
+        name, email, document.getElementById('formWebsite').value,
+        'Budget: ' + document.getElementById('formBudget').value, '', details
+      ].join('\r\n');
+      formStatus.className = 'form-status-alert success';
+      formStatus.textContent = 'Send the draft in your email app to finish. If no app opens, copy your details into an email to zhsaikot@gmail.com.';
+      window.location.href = 'mailto:zhsaikot@gmail.com?subject=' +
+        encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
     });
   }
 
@@ -1904,6 +1892,30 @@
   /* ------------------------------------------------------------------------
      17. HERO 2D <-> 3D ISOMETRIC GITHUB CONTRIBUTION GRAPH (LIVE @zhsaikot)
      ------------------------------------------------------------------------ */
+  const estimate = document.getElementById('estimate');
+  if (estimate) {
+    const hours = estimate.querySelector('#hours');
+    const rate = estimate.querySelector('#rate');
+    const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    estimate.addEventListener('input', () => {
+      const total = hours.valueAsNumber * rate.valueAsNumber;
+      estimate.querySelector('output').value = Number.isFinite(total) && hours.validity.valid && rate.validity.valid
+        ? 'Estimated total: ' + usd.format(total) : 'Enter positive hours and a rate.';
+    });
+  }
+
+  function observeActivity() {
+    const card = document.getElementById('heroContribCol');
+    if (!card) return;
+    if (!('IntersectionObserver' in window)) return initHeroContrib3D();
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      initHeroContrib3D();
+    }, { rootMargin: '400px' });
+    observer.observe(card);
+  }
+
   function initHeroContrib3D() {
     const grid = document.getElementById('contribGrid');
     const shell = document.getElementById('contribCardShell');
@@ -2020,7 +2032,7 @@
       if (readout) readout.textContent = 'Live GitHub Activity';
     }, { passive: true });
 
-    let is3D = !prefersReducedMotion;
+    let is3D = !prefersReducedMotion && window.matchMedia('(min-width: 769px)').matches;
     if (!is3D) {
       grid.classList.remove('is-3d');
       shell.classList.remove('is-3d');
@@ -2047,7 +2059,7 @@
       initToolsCarousel();
       initTestimonialsCarousel();
       initBackToTop();
-      initHeroContrib3D();
+      observeActivity();
     });
   } else {
     initCalendlyLazyLoader();
@@ -2056,7 +2068,7 @@
     initToolsCarousel();
     initTestimonialsCarousel();
     initBackToTop();
-    initHeroContrib3D();
+    observeActivity();
   }
 
 })();
