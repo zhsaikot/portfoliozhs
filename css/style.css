@@ -6079,8 +6079,8 @@ textarea.form-control {
 .guide p { color: var(--text-secondary); margin: 1rem 0 1.6rem; line-height: 1.8; }
 .guide a:not(.btn), .guide output { color: var(--accent); text-decoration: underline; }
 .guide output { display: block; min-height: 3rem; text-decoration: none; }
-.guide details { padding-block: 1.2rem; border-top: 1px solid var(--border-default); }
-.guide summary { cursor: pointer; font-weight: 700; }
+.faq-answer a { color: var(--accent); text-decoration: underline; }
+.faq-item:not(.active) .faq-answer { visibility: hidden; }
 .guide label { min-width: 0; }
 .guide input { margin-block: .5rem 1rem; }
 .guide .btn { margin-bottom: 1rem; }
