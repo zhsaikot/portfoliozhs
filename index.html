@@ -58,7 +58,7 @@
   </noscript>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261223">
+  <link rel="stylesheet" href="css/style.css?v=20261224">
 
   <!-- JSON-LD Structured Data (Schema.org Extended Graph) -->
   <script type="application/ld+json">
@@ -2327,13 +2327,56 @@
 
     <section class="guide container" id="estimate">
       <p class="eyebrow">Project planning</p>
-      <h2>Estimate your budget</h2>
-      <p>Enter your expected hours and hourly rate in USD. This is a planning tool, not a quote.</p>
-      <div class="form-row">
-        <label>Hours<input class="form-control" type="number" min="0.25" step="0.25" id="hours"></label>
-        <label>Rate in USD<input class="form-control" type="number" min="0.01" step="0.01" id="rate"></label>
-      </div>
-      <output for="hours rate" id="cost" aria-live="polite"></output>
+      <h2>Plan your website budget</h2>
+      <p>Explore a sample project in USD. Adjust the scope or enter your own hours and rate.</p>
+      <form id="planner">
+        <div class="scope">
+          <label>Project type
+            <select name="kind" class="form-control">
+              <option value="16">WordPress website</option>
+              <option value="36">WooCommerce store</option>
+              <option value="28">Shopify store</option>
+              <option value="manual">I know my hours</option>
+            </select>
+          </label>
+          <div id="features">
+            <label>Unique page layouts <strong id="count"></strong>
+              <input type="range" name="layouts" min="1" max="30" value="5">
+            </label>
+            <fieldset>
+              <legend>Optional features</legend>
+              <label><input type="checkbox" value="8"> Blog setup</label>
+              <label><input type="checkbox" value="12"> Multilingual setup</label>
+              <label><input type="checkbox" value="16"> Booking calendar</label>
+              <label><input type="checkbox" value="10"> CRM integration</label>
+            </fieldset>
+          </div>
+          <label id="manual" hidden>Estimated hours
+            <input class="form-control" name="hours" type="number" min=".25" max="10000" step=".25" required disabled>
+          </label>
+          <div class="inputs">
+            <label>Hourly rate ($)
+              <input class="form-control" type="number" name="rate" min=".01" max="10000" step=".01" value="30" required>
+            </label>
+            <label>Schedule
+              <select name="pace" class="form-control">
+                <option value="20">20 hrs/week</option>
+                <option value="30">30 hrs/week</option>
+                <option value="40">40 hrs/week</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="quote">
+          <b>PLANNING ESTIMATE · USD</b>
+          <output id="cost" aria-live="polite"></output>
+          <div id="duration"></div>
+          <div id="items"></div>
+          <p>Sample hours and rates only. The upper end includes a 20% buffer for revisions. Hosting, licenses and taxes are excluded.</p>
+          <button type="submit" class="btn btn-primary">Add to project inquiry →</button>
+          <button type="reset">Reset estimate</button>
+        </div>
+      </form>
       <a href="/resources">Read the planning guides →</a>
       <h2>Common questions</h2>
       <details><summary>What should I send for a quote?</summary><p>Include your goal, current URL, page layouts, required integrations and launch date in the <a href="#contact">project form</a>.</p></details>
@@ -2527,6 +2570,7 @@
                     aria-labelledby="label-formBudget" 
                     aria-label="Estimated Budget"
                   >
+                    <option value="Estimate in project details">See estimate in project details</option>
                     <option value="$500 - $1,000">$500 — $1,000</option>
                     <option value="$1,000 - $2,500">$1,000 — $2,500</option>
                     <option value="$2,500 - $5,000" selected>$2,500 — $5,000</option>
@@ -2628,7 +2672,7 @@
   </button>
 
   <!-- JavaScript Engine -->
-  <script src="js/custom.js?v=20261223" defer></script>
+  <script src="js/custom.js?v=20261224" defer></script>
 </body>
 
 </html>

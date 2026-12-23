@@ -1892,16 +1892,70 @@
   /* ------------------------------------------------------------------------
      17. HERO 2D <-> 3D ISOMETRIC GITHUB CONTRIBUTION GRAPH (LIVE @zhsaikot)
      ------------------------------------------------------------------------ */
-  const estimate = document.getElementById('estimate');
-  if (estimate) {
-    const hours = estimate.querySelector('#hours');
-    const rate = estimate.querySelector('#rate');
-    const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-    estimate.addEventListener('input', () => {
-      const total = hours.valueAsNumber * rate.valueAsNumber;
-      estimate.querySelector('output').value = Number.isFinite(total) && hours.validity.valid && rate.validity.valid
-        ? 'Estimated total: ' + usd.format(total) : 'Enter positive hours and a rate.';
+  const planner = document.getElementById('planner');
+  if (planner) {
+    const { kind, layouts, hours, rate, pace } = planner.elements;
+    const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    const cost = planner.querySelector('#cost');
+    const duration = planner.querySelector('#duration');
+    const items = planner.querySelector('#items');
+    const buffer = 0.20;
+    function calculate() {
+      const manual = kind.value === 'manual';
+      hours.disabled = !manual;
+      planner.querySelector('#manual').hidden = !manual;
+      planner.querySelector('#features').hidden = manual;
+      planner.querySelector('#count').textContent = layouts.value;
+      items.replaceChildren();
+      duration.textContent = '';
+      if (!planner.checkValidity()) {
+        cost.value = 'Check hours and rate';
+        return;
+      }
+      const lines = manual ? [['Custom hours', hours.valueAsNumber]] : [
+        [kind.selectedOptions[0].text, Number(kind.value)],
+        [layouts.value + ' layouts × 4h', layouts.value * 4],
+        ...Array.from(planner.querySelectorAll('input:checked'), box =>
+          [box.parentElement.textContent.trim(), Number(box.value)])
+      ];
+      const total = lines.reduce((sum, [, time]) => sum + time, 0);
+      const subtotal = total * rate.valueAsNumber;
+      const upper = subtotal * (1 + buffer);
+      cost.value = manual ? money.format(subtotal) : money.format(subtotal) + ' – ' + money.format(upper);
+      const weeks = Math.ceil(total * (manual ? 1 : 1 + buffer) / Number(pace.value));
+      duration.textContent = total + ' base hours · Allow ' + weeks + (weeks === 1 ? ' week' : ' weeks');
+      if (!manual) lines.push(['Revision buffer (up to)', total * buffer]);
+      for (const [label, time] of lines) {
+        const row = document.createElement('div');
+        const price = document.createElement('span');
+        price.textContent = money.format(time * rate.valueAsNumber);
+        row.append(label, price);
+        items.append(row);
+      }
+      planner.querySelector('.quote p').textContent = (manual ? 'Hours × rate. ' :
+        'Sample hours and rates only. The upper end includes a 20% revision buffer. ') +
+        'Hosting, licenses and taxes excluded. Final pricing requires a quote.';
+      return [...lines.map(([label]) => label),
+        duration.textContent, pace.value + ' hrs/week', money.format(rate.valueAsNumber) + '/hr',
+        cost.value].join(' · ');
+    }
+    planner.addEventListener('input', calculate);
+    planner.addEventListener('reset', () => requestAnimationFrame(calculate));
+    planner.addEventListener('submit', event => {
+      event.preventDefault();
+      const summary = calculate();
+      if (!summary) return;
+      const details = document.getElementById('formDetails');
+      const prefix = 'Planning estimate: ';
+      const notes = details.value.split('\n').filter(line => !line.startsWith(prefix));
+      details.value = [prefix + summary, ...notes].join('\n');
+      if (kind.value !== 'manual') {
+        document.getElementById('formType').selectedIndex = [0, 3, 4][kind.selectedIndex];
+      }
+      document.getElementById('formBudget').value = 'Estimate in project details';
+      document.getElementById('formName').focus();
     });
+    calculate();
   }
 
   function observeActivity() {
