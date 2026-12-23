@@ -2336,6 +2336,10 @@
               <option value="16">WordPress website</option>
               <option value="36">WooCommerce store</option>
               <option value="28">Shopify store</option>
+              <option value="plugin" data-inquiry="Custom Plugin Development">Custom Plugin Development</option>
+              <option value="care" data-inquiry="Website Maintenance &amp; Retainer">Website Maintenance</option>
+              <option value="speed" data-inquiry="Website Speed Optimization">Website Speed Up</option>
+              <option value="vitals" data-inquiry="Core Web Vitals Fixing">Core Web Vitals Fixing</option>
               <option value="manual">I know my hours</option>
             </select>
           </label>
@@ -2351,6 +2355,35 @@
               <label><input type="checkbox" value="10"> CRM integration</label>
             </fieldset>
           </div>
+          <label data-service="plugin" hidden>Scope of work
+            <select class="form-control" disabled>
+                <option value="12">Single feature</option>
+                <option value="24">Admin settings and custom logic</option>
+                <option value="48">External API integration</option>
+            </select>
+          </label>
+          <label data-service="care" hidden>Monthly care for one site
+            <select class="form-control" disabled>
+                <option value="3">Updates and backups</option>
+                <option value="6">Updates, backups and testing</option>
+                <option value="10">Store care and checkout testing</option>
+            </select>
+          </label>
+          <label data-service="speed" hidden>Scope of work
+            <select class="form-control" disabled>
+                <option value="5">Caching and image optimization</option>
+                <option value="10">Full front-end optimization</option>
+                <option value="16">Store performance optimization</option>
+            </select>
+          </label>
+          <label data-service="vitals" hidden>Scope of work
+            <select class="form-control" disabled>
+                <option value="6">Largest Contentful Paint (LCP)</option>
+                <option value="6">Interaction to Next Paint (INP)</option>
+                <option value="4">Cumulative Layout Shift (CLS)</option>
+                <option value="14">All three metrics</option>
+            </select>
+          </label>
           <label id="manual" hidden>Estimated hours
             <input class="form-control" name="hours" type="number" min=".25" max="10000" step=".25" required disabled>
           </label>
@@ -2557,6 +2590,7 @@
                     <option value="WooCommerce E-Commerce Store">WooCommerce E-Commerce Store</option>
                     <option value="Shopify Store Create &amp; Maintenance">Shopify Store Create &amp; Maintenance</option>
                     <option value="Dynamic WordPress (ACF &amp; JetEngine)">Dynamic WordPress (ACF &amp; JetEngine)</option>
+                    <option value="Core Web Vitals Fixing">Core Web Vitals Fixing</option>
                     <option value="Website Speed Optimization">Website Speed Optimization</option>
                     <option value="Website Maintenance &amp; Retainer">Website Maintenance &amp; Retainer</option>
                   </select>
@@ -2672,7 +2706,7 @@
   </button>
 
   <!-- JavaScript Engine -->
-  <script src="js/custom.js?v=20261224" defer></script>
+  <script src="js/custom.js?v=20261225" defer></script>
 </body>
 
 </html>

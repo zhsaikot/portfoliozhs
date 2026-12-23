@@ -1902,9 +1902,17 @@
     const buffer = 0.20;
     function calculate() {
       const manual = kind.value === 'manual';
+      const monthly = kind.value === 'care';
+      let scope;
+      planner.querySelectorAll('[data-service]').forEach(label => {
+        const select = label.querySelector('select');
+        label.hidden = select.disabled = label.dataset.service !== kind.value;
+        if (!label.hidden) scope = select.selectedOptions[0];
+      });
+      pace.parentElement.hidden = monthly;
       hours.disabled = !manual;
       planner.querySelector('#manual').hidden = !manual;
-      planner.querySelector('#features').hidden = manual;
+      planner.querySelector('#features').hidden = manual || Boolean(scope);
       planner.querySelector('#count').textContent = layouts.value;
       items.replaceChildren();
       duration.textContent = '';
@@ -1912,7 +1920,7 @@
         cost.value = 'Check hours and rate';
         return;
       }
-      const lines = manual ? [['Custom hours', hours.valueAsNumber]] : [
+      const lines = scope ? [[scope.text, Number(scope.value)]] : manual ? [['Custom hours', hours.valueAsNumber]] : [
         [kind.selectedOptions[0].text, Number(kind.value)],
         [layouts.value + ' layouts × 4h', layouts.value * 4],
         ...Array.from(planner.querySelectorAll('input:checked'), box =>
@@ -1922,8 +1930,9 @@
       const subtotal = total * rate.valueAsNumber;
       const upper = subtotal * (1 + buffer);
       cost.value = manual ? money.format(subtotal) : money.format(subtotal) + ' – ' + money.format(upper);
+      if (monthly) cost.value += ' / month';
       const weeks = Math.ceil(total * (manual ? 1 : 1 + buffer) / Number(pace.value));
-      duration.textContent = total + ' base hours · Allow ' + weeks + (weeks === 1 ? ' week' : ' weeks');
+      duration.textContent = monthly ? total + ' base hours per month · 1 site' : total + ' base hours · Allow ' + weeks + (weeks === 1 ? ' week' : ' weeks');
       if (!manual) lines.push(['Revision buffer (up to)', total * buffer]);
       for (const [label, time] of lines) {
         const row = document.createElement('div');
@@ -1935,8 +1944,8 @@
       planner.querySelector('.quote p').textContent = (manual ? 'Hours × rate. ' :
         'Sample hours and rates only. The upper end includes a 20% revision buffer. ') +
         'Hosting, licenses and taxes excluded. Final pricing requires a quote.';
-      return [...lines.map(([label]) => label),
-        duration.textContent, pace.value + ' hrs/week', money.format(rate.valueAsNumber) + '/hr',
+      return [...(scope ? [kind.selectedOptions[0].text] : []), ...lines.map(([label]) => label),
+        duration.textContent, ...(monthly ? [] : [pace.value + ' hrs/week']), money.format(rate.valueAsNumber) + '/hr',
         cost.value].join(' · ');
     }
     planner.addEventListener('input', calculate);
@@ -1949,7 +1958,10 @@
       const prefix = 'Planning estimate: ';
       const notes = details.value.split('\n').filter(line => !line.startsWith(prefix));
       details.value = [prefix + summary, ...notes].join('\n');
-      if (kind.value !== 'manual') {
+      const target = kind.selectedOptions[0].dataset.inquiry;
+      if (target) {
+        document.getElementById('formType').value = target;
+      } else if (kind.value !== 'manual') {
         document.getElementById('formType').selectedIndex = [0, 3, 4][kind.selectedIndex];
       }
       document.getElementById('formBudget').value = 'Estimate in project details';
